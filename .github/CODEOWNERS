@@ -1,0 +1,12 @@
+# Replace placeholder team handles with actual GitHub team/user handles before enforcing branch protection.
+
+# Default owner
+* @tudio-mobile-team
+
+# Security-critical paths
+/lib/features/authentication/ @tudio-security-team @tudio-mobile-team
+/lib/core/media/ @tudio-security-team @tudio-mobile-team
+/lib/core/storage/ @tudio-security-team @tudio-mobile-team
+/lib/core/security/ @tudio-security-team @tudio-mobile-team
+/lib/features/subscriptions/ @tudio-security-team @tudio-mobile-team
+/.github/workflows/ @tudio-devops-team @tudio-mobile-team

@@ -1,0 +1,38 @@
+name: Scheduled Quality Check
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality_check:
+    name: Weekly Quality & Outdated Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting and analyzer
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Report outdated packages (informational)
+        run: flutter pub outdated || true

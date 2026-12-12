@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a bug in Tudio App
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Tap '...'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device / OS / App Environment
+      placeholder: "e.g., Android 14 / Pixel 7 / staging"

@@ -1,0 +1,22 @@
+name: Feature Request
+description: Propose a feature or enhancement for Tudio App
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What student or team problem does this solve?
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Target Release Phase
+      options:
+        - February 2027 (Free Class 10 Revision)
+        - June 2027 (Classes 8-12 Expansion)
+        - Post-June / Backlog
+    validations:
+      required: true

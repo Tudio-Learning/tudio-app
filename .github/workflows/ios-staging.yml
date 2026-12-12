@@ -1,0 +1,40 @@
+name: iOS Staging Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build_ios_staging:
+    name: Build iOS Simulator Staging Artifact
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS no-codesign artifact
+        run: |
+          flutter build ios --no-codesign --debug \
+            --dart-define=APP_ENV=staging \
+            --dart-define=API_BASE_URL=${{ vars.STAGING_API_BASE_URL || 'https://staging-api.tudio.example.com' }}
+
+      - name: Upload iOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tudio-ios-staging-app
+          path: build/ios/iphoneos/*.app
+          if-no-files-found: ignore

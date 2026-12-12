@@ -1,0 +1,249 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tudio_app/app/app.dart';
+import 'package:tudio_app/app/config/app_config.dart';
+import 'package:tudio_app/app/config/environment.dart';
+import 'package:tudio_app/app/config/feature_flags.dart';
+import 'package:tudio_app/app/router/app_router.dart';
+import 'package:tudio_app/app/router/route_guards.dart';
+import 'package:tudio_app/app/router/route_names.dart';
+import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+
+class _TestRouteGuardNotifier extends RouteGuardNotifier {
+  _TestRouteGuardNotifier(this._initial);
+
+  final RouteGuardState _initial;
+
+  @override
+  RouteGuardState build() => _initial;
+}
+
+AppConfig _febConfig() => AppConfig(
+  environment: AppEnvironment.development,
+  apiBaseUrl: 'https://dev-api.tudio.example.com',
+  apiVersionPrefix: '/api/v1',
+  featureFlags: FeatureFlags.february2027Defaults(),
+  enableVerboseLogging: false,
+  connectTimeout: const Duration(seconds: 5),
+  receiveTimeout: const Duration(seconds: 5),
+);
+
+void main() {
+  group('Route guards', () {
+    testWidgets('redirects unauthenticated user from /home to /login', (
+      tester,
+    ) async {
+      final container = ProviderContainer(
+        overrides: [
+          appConfigProvider.overrideWithValue(_febConfig()),
+          routeGuardStateProvider.overrideWith(
+            () => _TestRouteGuardNotifier(
+              const RouteGuardState(
+                authStatus: AuthSessionStatus.unauthenticated,
+                onboardingStatus: OnboardingStatus.incomplete,
+                entitlementStatus: EntitlementStatus.unavailable,
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const TudioApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      container.read(appRouterProvider).go(RoutePaths.home);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Phone Login'), findsOneWidget);
+    });
+
+    testWidgets(
+      'redirects authenticated user with incomplete onboarding to /onboarding/gender',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [
+            appConfigProvider.overrideWithValue(_febConfig()),
+            routeGuardStateProvider.overrideWith(
+              () => _TestRouteGuardNotifier(
+                const RouteGuardState(
+                  authStatus: AuthSessionStatus.authenticated,
+                  onboardingStatus: OnboardingStatus.incomplete,
+                  entitlementStatus: EntitlementStatus.granted,
+                ),
+              ),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const TudioApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        container.read(appRouterProvider).go(RoutePaths.home);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Gender'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'June-only routes show unavailable message in February 2027 config',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [
+            appConfigProvider.overrideWithValue(_febConfig()),
+            routeGuardStateProvider.overrideWith(
+              () => _TestRouteGuardNotifier(
+                const RouteGuardState(
+                  authStatus: AuthSessionStatus.authenticated,
+                  onboardingStatus: OnboardingStatus.completed,
+                  entitlementStatus: EntitlementStatus.granted,
+                ),
+              ),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const TudioApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final router = container.read(appRouterProvider);
+
+        for (final path in const [
+          RoutePaths.videoLessonList,
+          RoutePaths.protectedVideoPlayer,
+          RoutePaths.subscriptionPlans,
+          RoutePaths.payment,
+          RoutePaths.onboardingStream,
+        ]) {
+          final meta = AppRouteRegistry.findByPath(path)!;
+          router.go(path);
+          await tester.pumpAndSettle();
+          expect(
+            find.text('${meta.title} (Unavailable in February 2027)'),
+            findsOneWidget,
+          );
+        }
+      },
+    );
+  });
+
+  group('All 70 registered routes smoke test', () {
+    testWidgets(
+      'every registered route resolves and displays its expected placeholder title',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [
+            appConfigProvider.overrideWithValue(_febConfig()),
+            routeGuardStateProvider.overrideWith(
+              () => _TestRouteGuardNotifier(
+                const RouteGuardState(
+                  authStatus: AuthSessionStatus.authenticated,
+                  onboardingStatus: OnboardingStatus.completed,
+                  entitlementStatus: EntitlementStatus.granted,
+                ),
+              ),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const TudioApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final router = container.read(appRouterProvider);
+        final flags = _febConfig().featureFlags;
+
+        expect(AppRouteRegistry.all.length, 70);
+
+        for (final meta in AppRouteRegistry.all) {
+          router.go(meta.path);
+          await tester.pumpAndSettle();
+
+          final expectedTitle = meta.isEnabledFor(flags)
+              ? meta.title
+              : '${meta.title} (Unavailable in February 2027)';
+
+          expect(
+            find.descendant(
+              of: find.byType(PlaceholderScreen),
+              matching: find.text(expectedTitle),
+            ),
+            findsOneWidget,
+            reason: 'Route ${meta.path} should display "$expectedTitle"',
+          );
+        }
+      },
+    );
+
+    testWidgets('five-tab bottom navigation switches between shell tabs', (
+      tester,
+    ) async {
+      final container = ProviderContainer(
+        overrides: [
+          appConfigProvider.overrideWithValue(_febConfig()),
+          routeGuardStateProvider.overrideWith(
+            () => _TestRouteGuardNotifier(
+              const RouteGuardState(
+                authStatus: AuthSessionStatus.authenticated,
+                onboardingStatus: OnboardingStatus.completed,
+                entitlementStatus: EntitlementStatus.granted,
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const TudioApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      container.read(appRouterProvider).go(RoutePaths.home);
+      await tester.pumpAndSettle();
+      expect(find.text('Home Dashboard'), findsOneWidget);
+
+      await tester.tap(find.text('Learn'));
+      await tester.pumpAndSettle();
+      expect(find.text('Learn Landing'), findsOneWidget);
+
+      await tester.tap(find.text('Tests'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tests Dashboard'), findsOneWidget);
+
+      await tester.tap(find.text('Explore'));
+      await tester.pumpAndSettle();
+      expect(find.text('Explore Landing'), findsOneWidget);
+
+      await tester.tap(find.text('Profile').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Profile'), findsAtLeastNWidgets(1));
+    });
+  });
+}
