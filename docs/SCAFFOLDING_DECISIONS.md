@@ -1,5 +1,7 @@
 # Scaffolding Decisions
 
+> **Note**: This document records the initial scaffold decisions. For ongoing Phases 0–9 architectural decisions and open gates, see [implementation/decisions.md](implementation/decisions.md) and [scaffold-audit.md](scaffold-audit.md).
+
 ## 1. Repository Condition Before Changes
 - **Directory**: `d:\Tudio\tudio-app`
 - **State**: Empty directory, not a Git repository.

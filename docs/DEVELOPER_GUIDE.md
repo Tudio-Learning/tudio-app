@@ -43,11 +43,12 @@ Use conventional prefixes:
 `tudio-app` uses a **feature-first, layered architecture** ([ARCHITECTURE.md](ARCHITECTURE.md)):
 
 1. **No direct infrastructure calls in UI**: Screens and widgets must **never** import or call `Dio`, `FlutterSecureStorage`, `SharedPreferences`, or `LocalDatabase` directly. Always go through Riverpod controllers/providers and repository contracts.
-2. **Dependency direction**: `presentation` → `domain` (entities, repository interfaces, use cases) ← `data` (DTOs, data sources, repository implementations).
-3. **No `BuildContext` in repositories or domain services**.
-4. **Typed errors only**: Map failures to `AppException` and return `ApiResult<T>`. Never swallow exceptions or display raw server errors to students.
-5. **Lifecycle & disposal**: Dispose controllers, stream subscriptions, and media players cleanly.
-6. **Backend is source of truth**: Authentication, academic-year enrollment (June 1 – April 10), stream-change windows, test scoring, payments, and content entitlements are enforced by the NestJS backend—never trust client-only flags as authorization.
+2. **SDK & Material import**: Target Flutter `3.50.0` / Dart `3.14.0`. Use `package:material_ui/material_ui.dart` for Material widgets.
+3. **No `Mock*`/`Draft*` in production**: Fixture repositories must throw `StateError` when `AppConfig.environment.isProduction` is true.
+4. **Session & Outbox Isolation**: Use `SessionCoordinator` (`sessionGeneration` + single-flight refresh) and `LocalOutbox` (account-scoped, revision-safe ACKs) so stale responses never leak across logout or account switches.
+5. **Typed errors only**: Map failures to `AppException` and return `ApiResult<T>`. Never swallow exceptions or display raw server errors to students.
+6. **Core Learning Invariants**: Preserve `ListeningIntervalTracker` (no seek inflation), owner-bound PDFs (no unwatermarked fallback), `OfflineGrantValidator` (clock-rollback & path-traversal checks), `TestAttemptController` (no answer keys, revision-tagged autosave, idempotent submit reconciliation), and `DeepLinkValidator`.
+7. **Backend is source of truth**: Authentication, academic-year enrollment (June 1 – April 10), stream-change windows, test scoring, payments, and content entitlements are enforced by the NestJS backend—never trust client-only flags as authorization.
 
 ---
 
@@ -87,4 +88,4 @@ dart format --output=none --set-exit-if-changed .
 flutter analyze
 flutter test
 ```
-All three must pass with zero formatting diffs, zero analyzer issues, and 100% passing tests.
+All three must pass with zero formatting diffs, zero analyzer issues, and 100% passing tests. Also update [implementation/status.md](implementation/status.md) and [implementation/verification.md](implementation/verification.md) at the end of every phase.

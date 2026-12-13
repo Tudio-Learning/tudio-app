@@ -1,6 +1,9 @@
 # Route Registry — Tudio App
 
-All **70 routes** are registered in `lib/app/router/route_names.dart` (`AppRouteRegistry.all`) and wired in `lib/app/router/app_router.dart`. In this scaffolding phase, every route renders a text-only `PlaceholderScreen` displaying its screen title (or an unavailable notice when a June 2027 feature flag is disabled).
+All **70 routes** are registered in `lib/app/router/route_names.dart` (`AppRouteRegistry.all`) and wired in `lib/app/router/app_router.dart`.
+
+- **13 Phase 2–8 routes** render functional screens backed by explicit development fixtures: `/login`, `/otp-verification`, `/profile/delete-account`, `/home`, `/learn`, `/learn/subjects`, `/learn/chapters`, `/learn/audio/player`, `/learn/notes/viewer`, `/profile/downloads`, `/tests/attempt`, `/tests/result`, `/explore`.
+- **Remaining 57 routes** render a text-only `PlaceholderScreen` displaying their screen title (or an unavailable notice when a June 2027 feature flag is disabled).
 
 ## Shell Tabs (5)
 1. **Home** (`/home`)

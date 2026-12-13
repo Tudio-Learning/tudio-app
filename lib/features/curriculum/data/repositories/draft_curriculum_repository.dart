@@ -1,0 +1,137 @@
+import '../../../../core/network/api_result.dart';
+import '../../domain/entities/catalog_entities.dart';
+import '../../domain/repositories/curriculum_repository.dart';
+
+/// Explicit development-only fixture repository for Phase 3 catalog screens
+/// and tests. Must NOT be used in `AppEnvironment.production`.
+class DraftCurriculumRepository implements CurriculumRepository {
+  @override
+  Future<ApiResult<PaginatedPage<CatalogSubject>>> fetchSubjects({
+    required String classId,
+    required String syllabusId,
+    required CatalogMode mode,
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final subjects = mode == CatalogMode.normal
+        ? const [
+            CatalogSubject(
+              id: 'sub-phy',
+              title: 'Physics',
+              contentVersion: 'v1.0',
+            ),
+            CatalogSubject(
+              id: 'sub-che',
+              title: 'Chemistry',
+              contentVersion: 'v1.0',
+            ),
+            CatalogSubject(
+              id: 'sub-mat',
+              title: 'Mathematics',
+              contentVersion: 'v1.0',
+            ),
+          ]
+        : const [
+            CatalogSubject(
+              id: 'sub-phy-rev',
+              title: 'Physics Rapid Revision',
+              contentVersion: 'v1.0',
+            ),
+            CatalogSubject(
+              id: 'sub-mat-rev',
+              title: 'Mathematics Rapid Revision',
+              contentVersion: 'v1.0',
+            ),
+          ];
+
+    return ApiSuccess(
+      PaginatedPage(items: subjects, page: page, hasMore: false),
+    );
+  }
+
+  @override
+  Future<ApiResult<PaginatedPage<CatalogChapter>>> fetchChapters({
+    required String subjectId,
+    required CatalogMode mode,
+    required String contentLanguage,
+    int page = 1,
+    int limit = 20,
+  }) async {
+    if (mode == CatalogMode.revision) {
+      return ApiSuccess(
+        PaginatedPage(
+          items: [
+            CatalogChapter(
+              id: 'rev-unit-1',
+              subjectId: subjectId,
+              title: contentLanguage == 'ml'
+                  ? 'പ്രകാശം — റിവിഷൻ'
+                  : 'Light & Optics — Revision',
+              contentVersion: 'rev-v1',
+              availableLanguages: const ['ml', 'en'],
+              revisionScopeLabel: 'Chapters 1–3 Combined',
+            ),
+          ],
+          page: page,
+          hasMore: false,
+        ),
+      );
+    }
+
+    return ApiSuccess(
+      PaginatedPage(
+        items: [
+          CatalogChapter(
+            id: 'ch-1',
+            subjectId: subjectId,
+            title: contentLanguage == 'ml'
+                ? 'വൈദ്യുതപ്രവാഹത്തിന്റെ ഫലങ്ങൾ'
+                : 'Effects of Electric Current',
+            contentVersion: 'v1.0',
+            availableLanguages: const ['ml', 'en'],
+          ),
+          CatalogChapter(
+            id: 'ch-2',
+            subjectId: subjectId,
+            title: contentLanguage == 'ml'
+                ? 'വൈദ്യുതകാന്തിക പ്രേരണം'
+                : 'Electromagnetic Induction',
+            contentVersion: 'v1.0',
+            availableLanguages: const ['ml', 'en'],
+          ),
+        ],
+        page: page,
+        hasMore: false,
+      ),
+    );
+  }
+
+  @override
+  Future<ApiResult<List<TeacherVoice>>> fetchTeacherVoices({
+    required String chapterId,
+    required String contentLanguage,
+  }) async {
+    // Variable count (< 5) to verify UI never assumes exactly 5 voices.
+    if (contentLanguage == 'ml') {
+      return const ApiSuccess([
+        TeacherVoice(
+          id: 'voice-ml-1',
+          displayName: 'Meera Teacher (ML)',
+          languageCode: 'ml',
+        ),
+        TeacherVoice(
+          id: 'voice-ml-2',
+          displayName: 'Arun Sir (ML)',
+          languageCode: 'ml',
+        ),
+      ]);
+    }
+    return const ApiSuccess([
+      TeacherVoice(
+        id: 'voice-en-1',
+        displayName: 'Lakshmi Teacher (EN)',
+        languageCode: 'en',
+      ),
+    ]);
+  }
+}

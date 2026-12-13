@@ -10,6 +10,7 @@ lib/
 ├── app/                 # App widget, config, feature flags, router, lifecycle
 ├── core/                # Shared infrastructure (network, storage, media, security)
 ├── design_system/       # Neutral tokens, typography, theme, shared components
+├── l10n/                # AppLocalizations (en, ml)
 └── features/            # Feature modules (only needed layers per feature)
 ```
 
@@ -19,16 +20,16 @@ lib/
 - Repositories and domain services **must not** hold `BuildContext`.
 
 ## 3. State Management & Routing
-- **Riverpod (`flutter_riverpod`)** manages dependency injection and feature state.
-- **GoRouter (`go_router`)** manages declarative routing, the five-tab shell (`Home`, `Learn`, `Tests`, `Explore`, `Profile`), and route guards (`evaluateRouteRedirect`).
-- Backend remains authoritative for authentication, academic-year enrollment, stream-change windows, test scoring, payments, and content entitlements.
+- **Riverpod (`flutter_riverpod` 3.x)** manages dependency injection and feature state (`AuthController`, `ProfileController`, `CatalogController`, `AudioPlayerController`, `NotesController`, `DownloadsController`, `TestAttemptController`, `DailyGkController`).
+- **GoRouter (`go_router` 18.x)** manages declarative routing, the five-tab shell (`Home`, `Learn`, `Tests`, `Explore`, `Profile`), route guards (`evaluateRouteRedirect`), and deep-link allowlisting (`DeepLinkValidator`).
+- **Session & Production Safety**: `SessionCoordinator` enforces `sessionGeneration` and single-flight refresh; `AppEnvironment.production` rejects all `Mock*` and `Draft*` fixture repositories.
 
 ## 4. Storage & Network Boundaries
 - `ApiClient` (`DioApiClient`) wraps HTTP requests into typed `ApiResult<T>` (`ApiSuccess` / `ApiFailure`) and maps errors to `AppException`.
 - `RedactingLoggingInterceptor` logs only in development and redacts tokens, OTPs, phone numbers, and signed URLs via `LogRedactor`.
 - `SecureStorageService` stores session tokens and offline license metadata.
 - `PreferencesService` stores only non-sensitive UI preferences.
-- `LocalDatabase` is an abstraction pending Drift/SQLite or Isar selection.
+- `LocalDatabase` is an abstraction pending Drift/SQLite or Isar selection; `LocalOutbox` (`OutboxSyncService`) provides account/environment-scoped queued sync with revision-safe acknowledgements.
 
 ## 5. Media & Offline Boundaries
 - **Audio**: `AudioPlayerService` and `AudioProgressTracker` (to be backed by `just_audio` + `audio_service`).

@@ -2,7 +2,7 @@
 
 Audio-first, bilingual (Malayalam & English) Kerala syllabus learning application for Android and iOS.
 
-> **Current Phase**: Architecture & Navigation Scaffold. All 70 registered screens currently render text-only `PlaceholderScreen` widgets pending Stitch/Figma UI implementation.
+> **Current Phase**: Phases 0–9 Complete (at Local Fixture/Unit/Widget Level). Core February P0/P1 flows, security/session isolation, and hardening docs are implemented against explicit development fixtures (`Mock*`/`Draft*`, rejected in production). Real backend integration, physical device verification, and Phases 10–11 remain pending. See [Implementation Status](docs/implementation/status.md).
 
 ## SDK & Stack
 - **Flutter**: `3.50.0` (stable)
@@ -15,22 +15,28 @@ Audio-first, bilingual (Malayalam & English) Kerala syllabus learning applicatio
 ## Setup & Commands
 ```bash
 flutter pub get
-dart format .
+dart format --output=none --set-exit-if-changed .
 flutter analyze
 flutter test
-flutter run --dart-define=APP_ENV=development
-```
-*(Optional, once DTOs/Freezed models are added)*:
-```bash
-dart run build_runner build --delete-conflicting-outputs
+flutter run --dart-define-from-file=config.example.json
 ```
 
 ## Documentation
-- [Scaffolding Decisions](docs/SCAFFOLDING_DECISIONS.md)
+- [Developer Guide](docs/DEVELOPER_GUIDE.md)
+- [Implementation Status](docs/implementation/status.md)
+- [Verification Record](docs/implementation/verification.md)
+- [Implementation Decisions](docs/implementation/decisions.md)
+- [Scaffold Audit](docs/scaffold-audit.md)
+- [Requirement Matrix](docs/requirements.md)
+- [API Contract Map](docs/api-contract-map.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Route Registry (70 Screens)](docs/ROUTE_REGISTRY.md)
 - [Environments](docs/ENVIRONMENTS.md)
-- [API Conventions](docs/API_CONVENTIONS.md)
 - [Testing](docs/TESTING.md)
+- [Security Verification](docs/security-verification.md)
+- [Performance Baseline](docs/performance-baseline.md)
+- [Device Test Matrix](docs/device-test-matrix.md)
+- [Offline & Sync Design](docs/offline-and-sync.md)
+- [Release Runbook](docs/release-runbook.md)
 - [Security Policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)

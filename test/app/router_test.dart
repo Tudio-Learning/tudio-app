@@ -186,14 +186,38 @@ void main() {
               ? meta.title
               : '${meta.title} (Unavailable in February 2027)';
 
-          expect(
-            find.descendant(
-              of: find.byType(PlaceholderScreen),
-              matching: find.text(expectedTitle),
-            ),
-            findsOneWidget,
-            reason: 'Route ${meta.path} should display "$expectedTitle"',
-          );
+          const implementedRoutes = {
+            RoutePaths.login,
+            RoutePaths.otpVerification,
+            RoutePaths.accountDeletion,
+            RoutePaths.home,
+            RoutePaths.learn,
+            RoutePaths.subjectList,
+            RoutePaths.chapterList,
+            RoutePaths.audioPlayer,
+            RoutePaths.notesViewer,
+            RoutePaths.downloads,
+            RoutePaths.testAttempt,
+            RoutePaths.testResult,
+            RoutePaths.explore,
+          };
+
+          if (implementedRoutes.contains(meta.path)) {
+            expect(
+              find.text(expectedTitle),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display "$expectedTitle"',
+            );
+          } else {
+            expect(
+              find.descendant(
+                of: find.byType(PlaceholderScreen),
+                matching: find.text(expectedTitle),
+              ),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display "$expectedTitle"',
+            );
+          }
         }
       },
     );
