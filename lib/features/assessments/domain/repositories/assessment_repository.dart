@@ -1,21 +1,24 @@
 import '../../../../core/network/api_result.dart';
+import '../entities/assessment_entities.dart';
 
-/// Assessments repository boundary (scoring remains server-authoritative).
+/// Assessments repository boundary (scoring & deadlines are server-authoritative).
 abstract interface class AssessmentRepository {
-  Future<ApiResult<PaginatedPageSummary>> fetchChapterMockTests({
-    required String chapterId,
-    int page = 1,
+  Future<ApiResult<AssessmentAttempt>> startAttempt({required String testId});
+
+  Future<ApiResult<int>> autosaveAnswers({
+    required String attemptId,
+    required int revision,
+    required Map<String, String> answers,
   });
 
-  Future<ApiResult<void>> submitAttempt({
+  Future<ApiResult<ServerAssessmentResult>> submitAttempt({
     required String attemptId,
+    required int finalRevision,
+    required Map<String, String> finalAnswers,
     required String idempotencyKey,
   });
-}
 
-class PaginatedPageSummary {
-  const PaginatedPageSummary({required this.totalCount, required this.hasMore});
-
-  final int totalCount;
-  final bool hasMore;
+  Future<ApiResult<ServerAssessmentResult>> fetchAttemptResult({
+    required String attemptId,
+  });
 }

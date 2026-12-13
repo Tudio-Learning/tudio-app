@@ -1,0 +1,60 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Bilingual UI localization foundation supporting English (`en`) and
+/// Malayalam (`ml`).
+///
+/// Note: UI locale is independent of the student's selected chapter lesson
+/// language and teacher voice.
+class AppLocalizations {
+  const AppLocalizations(this.locale);
+
+  final Locale locale;
+
+  static const List<Locale> supportedLocales = [Locale('en'), Locale('ml')];
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  static AppLocalizations of(BuildContext context) {
+    final result = Localizations.of<AppLocalizations>(
+      context,
+      AppLocalizations,
+    );
+    assert(result != null, 'AppLocalizations not found in context');
+    return result!;
+  }
+
+  bool get isMalayalam => locale.languageCode == 'ml';
+
+  String get appTitle => 'Tudio';
+
+  String get navHome => isMalayalam ? 'ഹോം' : 'Home';
+  String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
+  String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
+  String get navExplore => isMalayalam ? 'അറിയുക' : 'Explore';
+  String get navProfile => isMalayalam ? 'പ്രൊഫൈൽ' : 'Profile';
+
+  String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
+  String get offlineBanner => isMalayalam
+      ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'
+      : 'You are offline. Downloaded content remains available.';
+  String get unavailableInFeb => isMalayalam
+      ? 'ഫെബ്രുവരി 2027 റിലീസിൽ ലഭ്യമല്ല'
+      : 'Unavailable in February 2027';
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) =>
+      locale.languageCode == 'en' || locale.languageCode == 'ml';
+
+  @override
+  Future<AppLocalizations> load(Locale locale) async =>
+      AppLocalizations(locale);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}

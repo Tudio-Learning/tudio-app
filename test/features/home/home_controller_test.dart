@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:tudio_app/app/config/app_config.dart';
+import 'package:tudio_app/app/config/environment.dart';
+import 'package:tudio_app/app/config/feature_flags.dart';
 import 'package:tudio_app/core/errors/app_exception.dart';
 import 'package:tudio_app/core/network/api_result.dart';
 import 'package:tudio_app/features/home/domain/repositories/home_repository.dart';
@@ -47,5 +50,27 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(sub.read().hasError, isTrue);
     expect(sub.read().error, isA<NetworkException>());
+  });
+
+  test('homeRepositoryProvider rejects MockHomeRepository in production', () {
+    final prodConfig = AppConfig(
+      environment: AppEnvironment.production,
+      apiBaseUrl: 'https://api.tudio.example.com',
+      apiVersionPrefix: '/api/v1',
+      featureFlags: FeatureFlags.february2027Defaults(),
+      enableVerboseLogging: false,
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 5),
+    );
+
+    final container = ProviderContainer(
+      overrides: [appConfigProvider.overrideWithValue(prodConfig)],
+    );
+    addTearDown(container.dispose);
+
+    expect(
+      () => container.read(homeRepositoryProvider),
+      throwsA(isA<Object>()),
+    );
   });
 }
