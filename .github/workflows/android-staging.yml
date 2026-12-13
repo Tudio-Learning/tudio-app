@@ -35,14 +35,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build unsigned staging APK (when signing secrets are not yet configured)
+      - name: Build split-per-abi staging APKs (signed with debug key until release keystore is configured)
         run: |
-          flutter build apk --debug \
+          flutter build apk --release --split-per-abi \
             --dart-define=APP_ENV=staging \
             --dart-define=API_BASE_URL=${{ vars.STAGING_API_BASE_URL || 'https://staging-api.tudio.example.com' }}
 
-      - name: Upload Android staging APK
+      - name: Upload Android staging APKs
         uses: actions/upload-artifact@v4
         with:
-          name: tudio-android-staging-apk
-          path: build/app/outputs/flutter-apk/*.apk
+          name: tudio-android-staging-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
