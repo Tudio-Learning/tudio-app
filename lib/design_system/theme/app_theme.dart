@@ -10,7 +10,14 @@ import '../typography/app_typography.dart';
 /// Provides light theme styling for buttons, inputs, cards, chips,
 /// dialogs, bottom sheets, and snackbars using [AppColors] semantic roles.
 abstract final class AppTheme {
-  static ThemeData get light {
+  static ThemeData get light => forLocale();
+
+  static ThemeData forLocale([Locale? locale]) {
+    final isMalayalam = locale?.languageCode == 'ml';
+    final fontFamily = isMalayalam
+        ? AppTypography.malayalamFontFamily
+        : AppTypography.interFontFamily;
+
     const colorScheme = ColorScheme.light(
       primary: AppColors.actionPrimary,
       secondary: AppColors.actionAccent,
@@ -23,8 +30,9 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: fontFamily,
       scaffoldBackgroundColor: AppColors.surfaceCanvas,
-      textTheme: AppTypography.textTheme,
+      textTheme: AppTypography.textThemeForLocale(locale),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surfaceCard,
         foregroundColor: AppColors.textPrimary,

@@ -2,50 +2,174 @@ import 'package:material_ui/material_ui.dart';
 
 import '../tokens/app_colors.dart';
 
-/// Bilingual (English + Malayalam) typography configuration.
+/// Bilingual (English + Malayalam) typography tokens from Figma v1.0.
 ///
-/// TODO(design): Wire approved font family (e.g., Noto Sans Malayalam / Manjari)
-/// in `pubspec.yaml` and `assets/fonts/` once brand typography is finalized.
-/// Line heights are tuned conservatively to prevent Malayalam glyph clipping.
+/// Flutter `height` is computed as `lineHeight / fontSize`.
+/// Malayalam text must never be letter-spaced (`letterSpacing: 0`).
 abstract final class AppTypography {
-  static const String? fontFamily = null;
+  static const String interFontFamily = 'Inter';
+  static const String malayalamFontFamily = 'NotoSansMalayalam';
+
+  // TODO(design-system): remove after migration
+  @Deprecated('Use interFontFamily')
+  static const String fontFamily = interFontFamily;
+
+  static const TextStyle displayScore = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 48,
+    height: 51 / 48,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -2.21,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle displayHero = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 40,
+    height: 42 / 40,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1.84,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle headingScreen = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 31,
+    height: 36 / 31,
+    fontWeight: FontWeight.w800,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle headingSection = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 24,
+    height: 28 / 24,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1.29,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle headingCard = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 16,
+    height: 21 / 16,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle bodyStrong = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle bodyDefault = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle bodySmall = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 13,
+    height: 17 / 13,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle labelAction = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle labelDefault = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle labelMetadata = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 11,
+    height: 15 / 11,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle labelOverline = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 11,
+    height: 15 / 11,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.8,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle brandWordmark = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 25,
+    height: 32 / 25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 2.0,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle malayalamBody = TextStyle(
+    fontFamily: malayalamFontFamily,
+    fontSize: 16,
+    height: 21 / 16,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    color: AppColors.textPrimary,
+  );
 
   static TextTheme get textTheme => const TextTheme(
-    headlineMedium: TextStyle(
-      fontSize: 24,
-      height: 1.35,
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
-    ),
-    titleLarge: TextStyle(
-      fontSize: 20,
-      height: 1.35,
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
-    ),
-    titleMedium: TextStyle(
-      fontSize: 16,
-      height: 1.4,
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
-    ),
-    bodyLarge: TextStyle(
-      fontSize: 16,
-      height: 1.5,
-      fontWeight: FontWeight.w400,
-      color: AppColors.textPrimary,
-    ),
-    bodyMedium: TextStyle(
-      fontSize: 14,
-      height: 1.5,
-      fontWeight: FontWeight.w400,
-      color: AppColors.textSecondary,
-    ),
-    labelLarge: TextStyle(
-      fontSize: 14,
-      height: 1.35,
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
-    ),
+    displayLarge: displayScore,
+    displayMedium: displayHero,
+    headlineLarge: headingScreen,
+    headlineMedium: headingSection,
+    titleLarge: headingSection,
+    titleMedium: headingCard,
+    titleSmall: bodyStrong,
+    bodyLarge: bodyDefault,
+    bodyMedium: bodySmall,
+    bodySmall: labelMetadata,
+    labelLarge: labelAction,
+    labelMedium: labelDefault,
+    labelSmall: labelOverline,
   );
+
+  static TextTheme textThemeForLocale(Locale? locale) {
+    if (locale?.languageCode != 'ml') {
+      return textTheme;
+    }
+
+    TextStyle toMalayalam(TextStyle style) =>
+        style.copyWith(fontFamily: malayalamFontFamily, letterSpacing: 0);
+
+    return TextTheme(
+      displayLarge: toMalayalam(displayScore),
+      displayMedium: toMalayalam(displayHero),
+      headlineLarge: toMalayalam(headingScreen),
+      headlineMedium: toMalayalam(headingSection),
+      titleLarge: toMalayalam(headingSection),
+      titleMedium: toMalayalam(headingCard),
+      titleSmall: toMalayalam(bodyStrong),
+      bodyLarge: malayalamBody,
+      bodyMedium: toMalayalam(bodySmall),
+      bodySmall: toMalayalam(labelMetadata),
+      labelLarge: toMalayalam(labelAction),
+      labelMedium: toMalayalam(labelDefault),
+      labelSmall: toMalayalam(labelOverline),
+    );
+  }
 }
