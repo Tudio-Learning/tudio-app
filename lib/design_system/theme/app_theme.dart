@@ -7,25 +7,26 @@ import '../typography/app_typography.dart';
 
 /// Application theme foundation.
 ///
-/// Provides neutral starter styling for buttons, inputs, cards, chips,
-/// dialogs, bottom sheets, and snackbars. Brand tokens are pending Stitch/Figma.
+/// Provides light theme styling for buttons, inputs, cards, chips,
+/// dialogs, bottom sheets, and snackbars using [AppColors] semantic roles.
 abstract final class AppTheme {
   static ThemeData get light {
     const colorScheme = ColorScheme.light(
-      primary: AppColors.primary,
-      secondary: AppColors.secondary,
-      onSecondary: AppColors.onSecondary,
+      primary: AppColors.actionPrimary,
+      secondary: AppColors.actionAccent,
+      onSecondary: AppColors.textOnAction,
       onSurface: AppColors.textPrimary,
-      error: AppColors.error,
+      error: AppColors.errorInk,
+      outline: AppColors.borderDefault,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: AppColors.surfaceCanvas,
       textTheme: AppTypography.textTheme,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surfaceCard,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: false,
@@ -36,8 +37,8 @@ abstract final class AppTheme {
             AppSpacing.minTouchTarget,
             AppSpacing.minTouchTarget,
           ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.onPrimary,
+          backgroundColor: AppColors.actionPrimary,
+          foregroundColor: AppColors.textOnAction,
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
         ),
       ),
@@ -47,8 +48,8 @@ abstract final class AppTheme {
             AppSpacing.minTouchTarget,
             AppSpacing.minTouchTarget,
           ),
-          foregroundColor: AppColors.primary,
-          side: const BorderSide(color: AppColors.border),
+          foregroundColor: AppColors.actionPrimary,
+          side: const BorderSide(color: AppColors.borderDefault),
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
         ),
       ),
@@ -58,52 +59,52 @@ abstract final class AppTheme {
             AppSpacing.minTouchTarget,
             AppSpacing.minTouchTarget,
           ),
-          foregroundColor: AppColors.primary,
+          foregroundColor: AppColors.actionPrimary,
         ),
       ),
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: AppColors.surfaceCard,
         border: OutlineInputBorder(
           borderRadius: AppRadius.mdAll,
-          borderSide: BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.borderDefault),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppRadius.mdAll,
-          borderSide: BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.borderDefault),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadius.mdAll,
-          borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(color: AppColors.borderFocus, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: AppRadius.mdAll,
-          borderSide: BorderSide(color: AppColors.error),
+          borderSide: BorderSide(color: AppColors.errorInk),
         ),
       ),
       cardTheme: const CardThemeData(
-        color: AppColors.surface,
+        color: AppColors.surfaceCard,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.mdAll,
-          side: BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.borderDefault),
         ),
       ),
       chipTheme: const ChipThemeData(
-        backgroundColor: AppColors.surfaceVariant,
-        side: BorderSide(color: AppColors.border),
+        backgroundColor: AppColors.surfaceRaisedTint,
+        side: BorderSide(color: AppColors.borderDefault),
         shape: RoundedRectangleBorder(borderRadius: AppRadius.smAll),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.primary,
-        linearTrackColor: AppColors.surfaceVariant,
+        color: AppColors.actionAccent,
+        linearTrackColor: AppColors.progressTrack,
       ),
       dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surfaceCard,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surfaceCard,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppRadius.lg),
@@ -122,8 +123,8 @@ abstract final class AppTheme {
       AppSpacing.minTouchTarget,
       AppSpacing.minTouchTarget,
     ),
-    backgroundColor: AppColors.error,
-    foregroundColor: AppColors.onError,
+    backgroundColor: AppColors.errorInk,
+    foregroundColor: AppColors.textOnAction,
     shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
   );
 }
