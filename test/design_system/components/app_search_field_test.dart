@@ -22,10 +22,7 @@ void main() {
         ),
       );
 
-      expect(
-        find.text('Search subjects, chapters or lessons'),
-        findsOneWidget,
-      );
+      expect(find.text('Search subjects, chapters or lessons'), findsOneWidget);
       expect(find.byIcon(Icons.search), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'Physics');

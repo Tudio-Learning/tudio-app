@@ -166,7 +166,8 @@ class _AppOtpFieldState extends State<AppOtpField> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: List.generate(widget.length, (index) {
-                    final isActive = _focusNode.hasFocus && index == activeIndex;
+                    final isActive =
+                        _focusNode.hasFocus && index == activeIndex;
                     final digit = index < value.length ? value[index] : '';
 
                     final fillColor = hasError

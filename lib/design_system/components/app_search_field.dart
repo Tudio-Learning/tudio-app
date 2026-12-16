@@ -58,7 +58,10 @@ class AppSearchField extends StatelessWidget {
             vertical: AppSpacing.s12,
           ),
           prefixIcon: const Padding(
-            padding: EdgeInsets.only(left: AppSpacing.s16, right: AppSpacing.s8),
+            padding: EdgeInsets.only(
+              left: AppSpacing.s16,
+              right: AppSpacing.s8,
+            ),
             child: Icon(
               Icons.search,
               size: AppSizes.icon20,

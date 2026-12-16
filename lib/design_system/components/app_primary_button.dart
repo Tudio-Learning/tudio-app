@@ -85,9 +85,7 @@ class AppPrimaryButton extends StatelessWidget {
               Icon(
                 Icons.arrow_forward,
                 size: AppSizes.icon20,
-                color: isEnabled
-                    ? AppColors.textOnAction
-                    : AppColors.textQuiet,
+                color: isEnabled ? AppColors.textOnAction : AppColors.textQuiet,
               ),
             ],
           ],
