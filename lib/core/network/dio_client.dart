@@ -47,7 +47,9 @@ class DioApiClient implements ApiClient {
              ),
            ) {
     if (tokenDelegate != null) {
-      _dio.interceptors.add(AuthInterceptor(tokenDelegate: tokenDelegate));
+      _dio.interceptors.add(
+        AuthInterceptor(tokenDelegate: tokenDelegate, retryDio: _dio),
+      );
     }
     _dio.interceptors.add(
       RedactingLoggingInterceptor(enabled: config.enableVerboseLogging),

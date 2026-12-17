@@ -46,8 +46,17 @@ jobs:
           flutter analyze
           flutter test
 
-      - name: Build Android App Bundle
+      - name: Build Android App Bundle (Obfuscated + Split Debug Symbols)
         run: |
           flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols \
             --dart-define=APP_ENV=production \
             --dart-define=API_BASE_URL=${{ vars.PROD_API_BASE_URL || 'https://api.tudio.example.com' }}
+
+      - name: Upload Split Debug Symbols (Private Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-debug-symbols
+          path: build/symbols
+          retention-days: 90
