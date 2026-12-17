@@ -8,6 +8,7 @@ import 'package:tudio_app/app/router/app_router.dart';
 import 'package:tudio_app/app/router/route_guards.dart';
 import 'package:tudio_app/app/router/route_names.dart';
 import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
   _TestRouteGuardNotifier(this._initial);
@@ -202,7 +203,13 @@ void main() {
             RoutePaths.explore,
           };
 
-          if (implementedRoutes.contains(meta.path)) {
+          if (meta.path == RoutePaths.splash) {
+            expect(
+              find.byType(SplashScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display SplashScreen',
+            );
+          } else if (implementedRoutes.contains(meta.path)) {
             expect(
               find.text(expectedTitle),
               findsOneWidget,

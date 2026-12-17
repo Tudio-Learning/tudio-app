@@ -8,6 +8,7 @@ import '../../features/assessments/presentation/screens/test_result_screen.dart'
 import '../../features/audio_lessons/presentation/screens/audio_player_screen.dart';
 import '../../features/authentication/presentation/screens/otp_verification_screen.dart';
 import '../../features/authentication/presentation/screens/phone_login_screen.dart';
+import '../../features/authentication/presentation/screens/splash_screen.dart';
 import '../../features/curriculum/presentation/screens/chapter_list_screen.dart';
 import '../../features/curriculum/presentation/screens/subject_list_screen.dart';
 import '../../features/daily_gk/presentation/screens/explore_landing_screen.dart';
@@ -48,6 +49,8 @@ Widget _buildGuardedPlaceholder(
   }
 
   switch (meta.path) {
+    case RoutePaths.splash:
+      return const SplashScreen();
     case RoutePaths.login:
       return const PhoneLoginScreen();
     case RoutePaths.otpVerification:

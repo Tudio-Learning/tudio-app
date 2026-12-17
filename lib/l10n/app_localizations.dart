@@ -28,6 +28,11 @@ class AppLocalizations {
 
   String get appTitle => 'Tudio';
 
+  // Brand names are not translated; a Malayalam screen-reader label can be
+  // added later if the lead approves one.
+  String get splashWordmark => 'TUDIO';
+  String get splashLockupSemantics => 'Tudio';
+
   String get navHome => isMalayalam ? 'ഹോം' : 'Home';
   String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
