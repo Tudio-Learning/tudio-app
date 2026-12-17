@@ -1,0 +1,50 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../tokens/app_sizes.dart';
+import '../tokens/app_spacing.dart';
+import '../typography/app_typography.dart';
+import 'app_icon_button.dart';
+
+/// Top screen header with optional back button, title, and trailing slot.
+class AppScreenBar extends StatelessWidget {
+  const AppScreenBar({
+    super.key,
+    required this.title,
+    this.onBack,
+    this.backSemanticsLabel,
+    this.trailing,
+  }) : assert(
+         onBack == null ||
+             (backSemanticsLabel != null && backSemanticsLabel.length > 0),
+         'backSemanticsLabel is required when onBack is provided.',
+       );
+
+  final String title;
+  final VoidCallback? onBack;
+  final String? backSemanticsLabel;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppSizes.control44),
+      child: Row(
+        children: [
+          if (onBack != null) ...[
+            AppIconButton(
+              icon: Icons.chevron_left,
+              semanticLabel: backSemanticsLabel!,
+              onPressed: onBack,
+            ),
+            const SizedBox(width: AppSpacing.s12),
+          ],
+          Expanded(child: Text(title, style: AppTypography.headingCard)),
+          if (trailing != null) ...[
+            const SizedBox(width: AppSpacing.s12),
+            trailing!,
+          ],
+        ],
+      ),
+    );
+  }
+}
