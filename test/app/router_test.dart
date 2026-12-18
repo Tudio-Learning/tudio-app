@@ -8,6 +8,7 @@ import 'package:tudio_app/app/router/app_router.dart';
 import 'package:tudio_app/app/router/route_guards.dart';
 import 'package:tudio_app/app/router/route_names.dart';
 import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
 
@@ -215,6 +216,12 @@ void main() {
               find.byType(PhoneLoginScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display PhoneLoginScreen',
+            );
+          } else if (meta.path == RoutePaths.otpVerification) {
+            expect(
+              find.byType(OtpVerificationScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display OtpVerificationScreen',
             );
           } else if (implementedRoutes.contains(meta.path)) {
             expect(

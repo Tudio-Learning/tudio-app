@@ -54,6 +54,25 @@ class AppLocalizations {
   String get loginTerms =>
       'By continuing, you agree to the Terms of Service and Privacy Policy.';
 
+  // OTP Verification / Verify number
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpAppBarTitle => 'Verification';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpBackSemantics => 'Back';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpHeading => 'Verify your number';
+  // TODO(l10n): needs approved Malayalam copy
+  String otpSubtitle(String formattedPhone) =>
+      'Enter the 6-digit code sent to\n$formattedPhone.';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpFieldSemantics => '6-digit verification code';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpResend => 'Resend OTP';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpChangeNumber => 'Change number';
+  // TODO(l10n): needs approved Malayalam copy
+  String get otpVerifyButton => 'Verify';
+
   String get navHome => isMalayalam ? 'ഹോം' : 'Home';
   String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
