@@ -8,6 +8,9 @@ import '../typography/app_typography.dart';
 // TODO(design-system): move to AppRadius once radius spec is confirmed
 const BorderRadius _pillRadius = BorderRadius.all(Radius.circular(999));
 
+// Right-edge inset for the trailing arrow/spinner from Figma "01 · Get started".
+const double _trailingEdgePadding = 18;
+
 enum AppPrimaryButtonVariant { standard, accent }
 
 /// Full-width primary pill CTA button.
@@ -19,6 +22,8 @@ class AppPrimaryButton extends StatelessWidget {
     this.variant = AppPrimaryButtonVariant.standard,
     this.showArrow = true,
     this.isLoading = false,
+    this.labelStyle,
+    this.arrowSize = AppSizes.icon20,
     this.semanticsLabel,
   });
 
@@ -27,6 +32,8 @@ class AppPrimaryButton extends StatelessWidget {
   final AppPrimaryButtonVariant variant;
   final bool showArrow;
   final bool isLoading;
+  final TextStyle? labelStyle;
+  final double arrowSize;
   final String? semanticsLabel;
 
   @override
@@ -35,6 +42,11 @@ class AppPrimaryButton extends StatelessWidget {
     final activeBackground = variant == AppPrimaryButtonVariant.accent
         ? AppColors.actionAccent
         : AppColors.actionPrimary;
+    final foregroundColor = isEnabled
+        ? AppColors.textOnAction
+        : AppColors.textQuiet;
+    final resolvedLabelStyle = (labelStyle ?? AppTypography.labelAction)
+        .copyWith(color: foregroundColor);
 
     return Semantics(
       button: true,
@@ -44,51 +56,55 @@ class AppPrimaryButton extends StatelessWidget {
         onPressed: isEnabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(double.infinity, AppSizes.control54),
+          visualDensity: VisualDensity.standard,
           backgroundColor: activeBackground,
           foregroundColor: AppColors.textOnAction,
           disabledBackgroundColor: AppColors.actionSubtle,
           disabledForegroundColor: AppColors.textQuiet,
           elevation: 0,
           shadowColor: Colors.transparent,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s20,
-            vertical: AppSpacing.s12,
-          ),
+          padding: EdgeInsets.zero,
           shape: const RoundedRectangleBorder(borderRadius: _pillRadius),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                style: AppTypography.labelAction.copyWith(
-                  color: isEnabled
-                      ? AppColors.textOnAction
-                      : AppColors.textQuiet,
+        child: SizedBox(
+          width: double.infinity,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s48,
+                  vertical: AppSpacing.s12,
+                ),
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: resolvedLabelStyle,
                 ),
               ),
-            ),
-            if (isLoading) ...[
-              const SizedBox(width: AppSpacing.s8),
-              const SizedBox(
-                width: AppSizes.icon20,
-                height: AppSizes.icon20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.textQuiet,
+              if (isLoading)
+                Positioned(
+                  right: _trailingEdgePadding,
+                  child: SizedBox(
+                    width: arrowSize,
+                    height: arrowSize,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.textQuiet,
+                    ),
+                  ),
+                )
+              else if (showArrow)
+                Positioned(
+                  right: _trailingEdgePadding,
+                  child: Icon(
+                    Icons.arrow_forward,
+                    size: arrowSize,
+                    color: foregroundColor,
+                  ),
                 ),
-              ),
-            ] else if (showArrow) ...[
-              const SizedBox(width: AppSpacing.s8),
-              Icon(
-                Icons.arrow_forward,
-                size: AppSizes.icon20,
-                color: isEnabled ? AppColors.textOnAction : AppColors.textQuiet,
-              ),
             ],
-          ],
+          ),
         ),
       ),
     );

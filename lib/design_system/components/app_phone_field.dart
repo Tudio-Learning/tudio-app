@@ -8,9 +8,21 @@ import '../tokens/app_spacing.dart';
 import '../typography/app_typography.dart';
 
 // TODO(design-system): move to AppRadius once radius spec is confirmed
-const BorderRadius _cardRadius = AppRadius.lgAll;
-// TODO(design-system): move to AppRadius once radius spec is confirmed
-const BorderRadius _fieldRadius = AppRadius.mdAll;
+const BorderRadius _cardRadius = BorderRadius.all(Radius.circular(25));
+const BorderRadius _fieldRadius = AppRadius.lgAll;
+
+// TODO(design-system): promote 21/28 phone input style to AppTypography
+final TextStyle _numberInputStyle = AppTypography.headingCard.copyWith(
+  fontSize: 21,
+  height: 28 / 21,
+);
+
+// TODO(design-system): promote 12/16 helper style to AppTypography
+final TextStyle _helperTextStyle = AppTypography.bodySmall.copyWith(
+  fontSize: 12,
+  height: 16 / 12,
+  color: AppColors.textSecondary,
+);
 
 /// Phone number input card with country selector slot and focus-outlined field.
 class AppPhoneField extends StatelessWidget {
@@ -54,7 +66,7 @@ class AppPhoneField extends StatelessWidget {
     final hasError = errorText != null && errorText!.isNotEmpty;
 
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.s16),
+      padding: const EdgeInsets.all(AppSpacing.s24),
       decoration: BoxDecoration(
         color: AppColors.surfaceCard,
         borderRadius: _cardRadius,
@@ -66,7 +78,7 @@ class AppPhoneField extends StatelessWidget {
         children: [
           Text(
             labelText,
-            style: AppTypography.labelDefault.copyWith(
+            style: AppTypography.bodyStrong.copyWith(
               color: AppColors.textPrimary,
             ),
           ),
@@ -91,17 +103,17 @@ class AppPhoneField extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.s12,
+                          horizontal: AppSpacing.s16,
                           vertical: AppSpacing.s12,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             countrySelectorChild,
-                            const SizedBox(width: AppSpacing.s6),
+                            const SizedBox(width: AppSpacing.s8),
                             const Icon(
                               Icons.keyboard_arrow_down,
-                              size: AppSizes.icon20,
+                              size: AppSizes.icon16,
                               color: AppColors.textPrimary,
                             ),
                           ],
@@ -125,7 +137,7 @@ class AppPhoneField extends StatelessWidget {
                     onChanged: onChanged,
                     validator: validator,
                     enabled: enabled,
-                    style: AppTypography.headingCard.copyWith(
+                    style: _numberInputStyle.copyWith(
                       color: enabled
                           ? AppColors.textPrimary
                           : AppColors.textQuiet,
@@ -138,13 +150,13 @@ class AppPhoneField extends StatelessWidget {
                       filled: true,
                       fillColor: hasError
                           ? AppColors.errorSurface
-                          : AppColors.surfaceCard,
+                          : AppColors.surfaceCanvas,
                       constraints: const BoxConstraints(
                         minHeight: AppSizes.control56,
                       ),
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.s16,
-                        vertical: AppSpacing.s16,
+                        vertical: AppSpacing.s12,
                       ),
                       border: OutlineInputBorder(
                         borderRadius: _fieldRadius,
@@ -185,21 +197,17 @@ class AppPhoneField extends StatelessWidget {
             ],
           ),
           if (hasError) ...[
-            const SizedBox(height: AppSpacing.s8),
-            Text(
-              errorText!,
-              style: AppTypography.labelMetadata.copyWith(
-                color: AppColors.errorInk,
+            const SizedBox(height: AppSpacing.s12),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                errorText!,
+                style: _helperTextStyle.copyWith(color: AppColors.errorInk),
               ),
             ),
           ] else if (helperText != null && helperText!.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.s8),
-            Text(
-              helperText!,
-              style: AppTypography.labelMetadata.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
+            const SizedBox(height: AppSpacing.s12),
+            Text(helperText!, style: _helperTextStyle),
           ],
         ],
       ),

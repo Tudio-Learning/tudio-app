@@ -8,6 +8,7 @@ import 'package:tudio_app/app/router/app_router.dart';
 import 'package:tudio_app/app/router/route_guards.dart';
 import 'package:tudio_app/app/router/route_names.dart';
 import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
@@ -61,7 +62,7 @@ void main() {
       container.read(appRouterProvider).go(RoutePaths.home);
       await tester.pumpAndSettle();
 
-      expect(find.text('Phone Login'), findsOneWidget);
+      expect(find.byType(PhoneLoginScreen), findsOneWidget);
     });
 
     testWidgets(
@@ -208,6 +209,12 @@ void main() {
               find.byType(SplashScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display SplashScreen',
+            );
+          } else if (meta.path == RoutePaths.login) {
+            expect(
+              find.byType(PhoneLoginScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display PhoneLoginScreen',
             );
           } else if (implementedRoutes.contains(meta.path)) {
             expect(

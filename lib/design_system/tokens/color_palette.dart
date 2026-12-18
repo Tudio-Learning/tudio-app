@@ -58,4 +58,9 @@ abstract final class ColorPalette {
   static const Color splashParticleSky = Color(0xFF78AAFA);
   static const Color splashParticleIce = Color(0xFF8DB9FF);
   static const Color splashParticleMid = Color(0xFF5B95F7);
+
+  // Login-only gradient stops from Figma "01 · Get started" (node 154:764).
+  static const Color loginBgTop = Color(0xFF2459F5);
+  static const Color loginBgMid = Color(0xFF204FDA);
+  static const Color loginBgBottom = Color(0xFF15348F);
 }

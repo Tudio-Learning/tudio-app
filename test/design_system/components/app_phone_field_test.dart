@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tudio_app/design_system/components/app_phone_field.dart';
 import 'package:tudio_app/design_system/theme/app_theme.dart';
+import 'package:tudio_app/design_system/tokens/app_colors.dart';
+import 'package:tudio_app/design_system/tokens/app_radius.dart';
 
 void main() {
   group('AppPhoneField', () {
@@ -61,6 +63,23 @@ void main() {
 
       expect(find.text('Invalid number'), findsOneWidget);
       expect(find.text('Helper'), findsNothing);
+
+      final card = tester.widget<Container>(find.byType(Container).first);
+      final decoration = card.decoration as BoxDecoration;
+      expect(
+        decoration.borderRadius,
+        const BorderRadius.all(Radius.circular(25)),
+      );
+      expect(decoration.color, AppColors.surfaceCard);
+
+      final selector = tester.widget<Material>(
+        find.descendant(
+          of: find.byType(AppPhoneField),
+          matching: find.byType(Material),
+        ),
+      );
+      expect(selector.borderRadius, AppRadius.lgAll);
+      expect(selector.color, AppColors.actionSubtle);
     });
   });
 }

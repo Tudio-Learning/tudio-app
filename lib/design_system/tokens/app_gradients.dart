@@ -26,4 +26,20 @@ abstract final class AppGradients {
       ColorPalette.splashBgBottom,
     ],
   );
+
+  /// Top background gradient for "01 · Get started" (node 154:764, 412x626).
+  ///
+  /// Converted from Figma CSS `202.1365deg` (`a = 202.13654 deg`):
+  /// direction `(sin a, -cos a)`, line length `|w*sin a| + |h*cos a|`,
+  /// projected onto Flutter's `Alignment` coordinates from box center.
+  static const LinearGradient loginBackground = LinearGradient(
+    begin: Alignment(0.672326, -1.087730),
+    end: Alignment(-0.672326, 1.087730),
+    stops: [0.2964, 0.4481, 0.8794],
+    colors: [
+      ColorPalette.loginBgTop,
+      ColorPalette.loginBgMid,
+      ColorPalette.loginBgBottom,
+    ],
+  );
 }
