@@ -12,6 +12,7 @@ class AppScreenBar extends StatelessWidget {
     required this.title,
     this.onBack,
     this.backSemanticsLabel,
+    this.titleStyle,
     this.trailing,
   }) : assert(
          onBack == null ||
@@ -22,6 +23,7 @@ class AppScreenBar extends StatelessWidget {
   final String title;
   final VoidCallback? onBack;
   final String? backSemanticsLabel;
+  final TextStyle? titleStyle;
   final Widget? trailing;
 
   @override
@@ -38,7 +40,9 @@ class AppScreenBar extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.s12),
           ],
-          Expanded(child: Text(title, style: AppTypography.headingCard)),
+          Expanded(
+            child: Text(title, style: titleStyle ?? AppTypography.headingCard),
+          ),
           if (trailing != null) ...[
             const SizedBox(width: AppSpacing.s12),
             trailing!,

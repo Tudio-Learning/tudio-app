@@ -69,5 +69,39 @@ void main() {
         expect((bar.decoration as BoxDecoration).color, AppColors.actionAccent);
       }
     });
+    testWidgets('supports custom gap and inactiveColor', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: const Scaffold(
+            body: SizedBox(
+              width: 350,
+              child: AppSetupProgress(
+                steps: 2,
+                currentStep: 1,
+                semanticsLabel: 'Step 1 of 2',
+                gap: 13,
+                inactiveColor: AppColors.borderDefault,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final bars = tester
+          .widgetList<Container>(find.byType(Container))
+          .toList();
+      expect(bars, hasLength(2));
+      expect(
+        (bars[1].decoration as BoxDecoration).color,
+        AppColors.borderDefault,
+      );
+
+      final firstRect = tester.getRect(find.byWidget(bars[0]));
+      final secondRect = tester.getRect(find.byWidget(bars[1]));
+      expect(firstRect.left, 0);
+      expect(secondRect.right, 350);
+      expect(secondRect.left - firstRect.right, closeTo(13, 0.5));
+    });
   });
 }

@@ -24,6 +24,7 @@ class AppPrimaryButton extends StatelessWidget {
     this.isLoading = false,
     this.labelStyle,
     this.arrowSize = AppSizes.icon20,
+    this.arrowEndPadding = _trailingEdgePadding,
     this.semanticsLabel,
   });
 
@@ -34,6 +35,7 @@ class AppPrimaryButton extends StatelessWidget {
   final bool isLoading;
   final TextStyle? labelStyle;
   final double arrowSize;
+  final double arrowEndPadding;
   final String? semanticsLabel;
 
   @override
@@ -84,7 +86,7 @@ class AppPrimaryButton extends StatelessWidget {
               ),
               if (isLoading)
                 Positioned(
-                  right: _trailingEdgePadding,
+                  right: arrowEndPadding,
                   child: SizedBox(
                     width: arrowSize,
                     height: arrowSize,
@@ -96,7 +98,7 @@ class AppPrimaryButton extends StatelessWidget {
                 )
               else if (showArrow)
                 Positioned(
-                  right: _trailingEdgePadding,
+                  right: arrowEndPadding,
                   child: Icon(
                     Icons.arrow_forward,
                     size: arrowSize,

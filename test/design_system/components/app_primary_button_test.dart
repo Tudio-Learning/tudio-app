@@ -123,5 +123,23 @@ void main() {
       expect(find.byIcon(Icons.arrow_forward), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
+    testWidgets('supports custom arrowEndPadding', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: AppPrimaryButton(
+              label: 'Continue',
+              arrowEndPadding: 15,
+              onPressed: () {},
+            ),
+          ),
+        ),
+      );
+
+      final buttonRect = tester.getRect(find.byType(AppPrimaryButton));
+      final arrowRect = tester.getRect(find.byIcon(Icons.arrow_forward));
+      expect(buttonRect.right - arrowRect.right, closeTo(15.0, 0.5));
+    });
   });
 }

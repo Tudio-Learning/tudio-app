@@ -29,6 +29,12 @@ class AppDropdown<T> extends StatelessWidget {
     this.errorText,
     this.validator,
     this.enabled = true,
+    this.minHeight = AppSizes.control56,
+    this.borderRadius,
+    this.chevronSize = AppSizes.control32,
+    this.horizontalContentPadding = AppSpacing.s16,
+    this.outlineGapPadding = 4.0,
+    this.valueStyle,
     this.semanticsLabel,
   });
 
@@ -40,11 +46,20 @@ class AppDropdown<T> extends StatelessWidget {
   final String? errorText;
   final FormFieldValidator<T>? validator;
   final bool enabled;
+  final double minHeight;
+  final BorderRadius? borderRadius;
+  final double chevronSize;
+  final double horizontalContentPadding;
+  final double outlineGapPadding;
+  final TextStyle? valueStyle;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final hasError = errorText != null && errorText!.isNotEmpty;
+    final resolvedRadius = borderRadius ?? _fieldRadius;
+    final resolvedValueStyle = (valueStyle ?? AppTypography.bodyDefault)
+        .copyWith(color: enabled ? AppColors.textPrimary : AppColors.textQuiet);
     final borderColor = hasError
         ? AppColors.errorBorder
         : AppColors.borderDefault;
@@ -79,12 +94,10 @@ class AppDropdown<T> extends StatelessWidget {
                     ),
                   )
                 : null,
-            style: AppTypography.bodyDefault.copyWith(
-              color: enabled ? AppColors.textPrimary : AppColors.textQuiet,
-            ),
+            style: resolvedValueStyle,
             icon: Container(
-              width: AppSizes.control32,
-              height: AppSizes.control32,
+              width: chevronSize,
+              height: chevronSize,
               decoration: const BoxDecoration(
                 color: AppColors.actionSubtle,
                 shape: BoxShape.circle,
@@ -104,34 +117,39 @@ class AppDropdown<T> extends StatelessWidget {
               errorStyle: AppTypography.labelMetadata.copyWith(
                 color: AppColors.errorInk,
               ),
-              constraints: const BoxConstraints(minHeight: AppSizes.control56),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s16,
+              constraints: BoxConstraints(minHeight: minHeight),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: horizontalContentPadding,
                 vertical: AppSpacing.s12,
               ),
               border: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(color: borderColor),
+                gapPadding: outlineGapPadding,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(color: borderColor),
+                gapPadding: outlineGapPadding,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(
                   color: hasError
                       ? AppColors.errorBorder
                       : AppColors.borderFocus,
                 ),
+                gapPadding: outlineGapPadding,
               ),
-              errorBorder: const OutlineInputBorder(
-                borderRadius: _fieldRadius,
-                borderSide: BorderSide(color: AppColors.errorBorder),
+              errorBorder: OutlineInputBorder(
+                borderRadius: resolvedRadius,
+                borderSide: const BorderSide(color: AppColors.errorBorder),
+                gapPadding: outlineGapPadding,
               ),
-              focusedErrorBorder: const OutlineInputBorder(
-                borderRadius: _fieldRadius,
-                borderSide: BorderSide(color: AppColors.errorBorder),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: resolvedRadius,
+                borderSide: const BorderSide(color: AppColors.errorBorder),
+                gapPadding: outlineGapPadding,
               ),
             ),
             items: items
@@ -140,7 +158,7 @@ class AppDropdown<T> extends StatelessWidget {
                     value: item.value,
                     child: Text(
                       item.label,
-                      style: AppTypography.bodyDefault.copyWith(
+                      style: (valueStyle ?? AppTypography.bodyDefault).copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
