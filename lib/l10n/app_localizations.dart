@@ -33,6 +33,27 @@ class AppLocalizations {
   String get splashWordmark => 'TUDIO';
   String get splashLockupSemantics => 'Tudio';
 
+  // Phone login / Get started
+  String get loginBrandLabel => 'Tudio';
+  // TODO(l10n): confirm if a Malayalam board label is desired later.
+  String get loginBoardLabel => 'KERALA SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get loginMobileLabel => 'Mobile number';
+  // TODO(l10n): needs Malayalam translation
+  String get loginMobileHelper =>
+      'I’ll send a verification code to this number.';
+  // Country/dial code is identical in en and ml.
+  String get loginCountryCodeLabel => 'IN +91';
+  // TODO(l10n): needs Malayalam translation
+  String get loginCountrySemantics => 'Country code, India, +91';
+  // TODO(l10n): needs Malayalam translation
+  String get loginMobileSemantics => 'Mobile number input';
+  // TODO(l10n): needs Malayalam translation
+  String get loginContinue => 'Continue';
+  // TODO(l10n): needs Malayalam translation
+  String get loginTerms =>
+      'By continuing, you agree to the Terms of Service and Privacy Policy.';
+
   String get navHome => isMalayalam ? 'ഹോം' : 'Home';
   String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
