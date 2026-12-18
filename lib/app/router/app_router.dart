@@ -16,6 +16,7 @@ import '../../features/downloads/presentation/screens/downloads_screen.dart';
 import '../../features/home/presentation/screens/home_dashboard_screen.dart';
 import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
+import '../../features/profile/presentation/screens/personal_setup_screen.dart';
 import '../config/app_config.dart';
 import '../config/feature_flags.dart';
 import 'app_shell.dart';
@@ -55,6 +56,8 @@ Widget _buildGuardedPlaceholder(
       return const PhoneLoginScreen();
     case RoutePaths.otpVerification:
       return const OtpVerificationScreen();
+    case RoutePaths.onboardingGender:
+      return const PersonalSetupScreen();
     case RoutePaths.accountDeletion:
       return const AccountDeletionScreen();
     case RoutePaths.home:
@@ -82,37 +85,50 @@ Widget _buildGuardedPlaceholder(
   }
 }
 
-GoRoute _routeFromMetadata(
-  RouteMetadata meta,
-  FeatureFlags flags,
-  RouteGuardState guardState,
-) {
+GoRoute _routeFromMetadata(RouteMetadata meta, Ref ref) {
   return GoRoute(
     name: meta.name,
     path: meta.path,
-    builder: (context, state) =>
-        _buildGuardedPlaceholder(meta, flags, guardState),
+    builder: (context, state) => _buildGuardedPlaceholder(
+      meta,
+      ref.read(featureFlagsProvider),
+      ref.read(routeGuardStateProvider),
+    ),
   );
 }
 
+class _RouterRefreshNotifier extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final flags = ref.watch(featureFlagsProvider);
-  final guardState = ref.watch(routeGuardStateProvider);
+  final refreshNotifier = _RouterRefreshNotifier();
+  ref.onDispose(refreshNotifier.dispose);
+
+  ref.listen<RouteGuardState>(
+    routeGuardStateProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<FeatureFlags>(
+    featureFlagsProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
 
   RouteMetadata metaFor(String path) => AppRouteRegistry.findByPath(path)!;
 
   final standaloneRoutes = AppRouteRegistry.all
       .where((meta) => !_shellTabPaths.contains(meta.path))
-      .map((meta) => _routeFromMetadata(meta, flags, guardState))
+      .map((meta) => _routeFromMetadata(meta, ref))
       .toList();
 
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: RoutePaths.splash,
+    refreshListenable: refreshNotifier,
     redirect: (context, state) {
       return evaluateRouteRedirect(
         targetLocation: state.uri.path,
-        guardState: guardState,
-        flags: flags,
+        guardState: ref.read(routeGuardStateProvider),
+        flags: ref.read(featureFlagsProvider),
       );
     },
     routes: [
@@ -122,41 +138,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
         branches: [
           StatefulShellBranch(
-            routes: [
-              _routeFromMetadata(metaFor(RoutePaths.home), flags, guardState),
-            ],
+            routes: [_routeFromMetadata(metaFor(RoutePaths.home), ref)],
           ),
           StatefulShellBranch(
-            routes: [
-              _routeFromMetadata(metaFor(RoutePaths.learn), flags, guardState),
-            ],
+            routes: [_routeFromMetadata(metaFor(RoutePaths.learn), ref)],
           ),
           StatefulShellBranch(
-            routes: [
-              _routeFromMetadata(metaFor(RoutePaths.tests), flags, guardState),
-            ],
+            routes: [_routeFromMetadata(metaFor(RoutePaths.tests), ref)],
           ),
           StatefulShellBranch(
-            routes: [
-              _routeFromMetadata(
-                metaFor(RoutePaths.explore),
-                flags,
-                guardState,
-              ),
-            ],
+            routes: [_routeFromMetadata(metaFor(RoutePaths.explore), ref)],
           ),
           StatefulShellBranch(
-            routes: [
-              _routeFromMetadata(
-                metaFor(RoutePaths.profile),
-                flags,
-                guardState,
-              ),
-            ],
+            routes: [_routeFromMetadata(metaFor(RoutePaths.profile), ref)],
           ),
         ],
       ),
       ...standaloneRoutes,
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });

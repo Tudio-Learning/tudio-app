@@ -11,6 +11,7 @@ import 'package:tudio_app/design_system/components/placeholder_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
+import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
   _TestRouteGuardNotifier(this._initial);
@@ -96,7 +97,7 @@ void main() {
         container.read(appRouterProvider).go(RoutePaths.home);
         await tester.pumpAndSettle();
 
-        expect(find.text('Gender'), findsOneWidget);
+        expect(find.byType(PersonalSetupScreen), findsOneWidget);
       },
     );
 
@@ -223,6 +224,12 @@ void main() {
               findsOneWidget,
               reason: 'Route ${meta.path} should display OtpVerificationScreen',
             );
+          } else if (meta.path == RoutePaths.onboardingGender) {
+            expect(
+              find.byType(PersonalSetupScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display PersonalSetupScreen',
+            );
           } else if (implementedRoutes.contains(meta.path)) {
             expect(
               find.text(expectedTitle),
@@ -290,5 +297,41 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Profile'), findsAtLeastNWidgets(1));
     });
+
+    testWidgets(
+      'guard update during OTP verification does not reset router to splash',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [appConfigProvider.overrideWithValue(_febConfig())],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const TudioApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final router = container.read(appRouterProvider);
+        router.go(RoutePaths.otpVerification);
+        await tester.pumpAndSettle();
+
+        container
+            .read(routeGuardStateProvider.notifier)
+            .setState(
+              const RouteGuardState(
+                authStatus: AuthSessionStatus.authenticated,
+                onboardingStatus: OnboardingStatus.incomplete,
+                entitlementStatus: EntitlementStatus.loading,
+              ),
+            );
+        router.go(RoutePaths.onboardingGender);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PersonalSetupScreen), findsOneWidget);
+      },
+    );
   });
 }

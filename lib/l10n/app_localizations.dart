@@ -73,6 +73,57 @@ class AppLocalizations {
   // TODO(l10n): needs approved Malayalam copy
   String get otpVerifyButton => 'Verify';
 
+  // Personal setup (03 · Personal setup)
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupAppBarTitle => 'Set up your profile';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupBackSemantics => 'Back';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupStepBadge => 'STEP 1 / 2';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupProgressSemantics => 'Step 1 of 2';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupHeading => 'Let’s get to know you!';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupSubtitle =>
+      'Add your details to personalize your lessons.';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupNameTitle => 'Full name';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupNameHint => 'Enter your full name';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupNameHelper =>
+      'Use the name you’d like to see on your profile.';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupNameSemantics => 'Full name';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupGenderTitle => 'Gender';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupGenderMale => 'Male';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupGenderFemale => 'Female';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupGenderOther => 'Other';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupAgeTitle => 'Age';
+  // TODO(l10n): needs Malayalam translation
+  String personalSetupAgeYears(int age) =>
+      age == 1 ? '$age year' : '$age years';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupAgeMin => '11';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupAgeMax => '20';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupDistrictTitle => 'District (Kerala)';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupDistrictHint => 'Select your district';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupDistrictSemantics => 'District (Kerala)';
+  // TODO(l10n): needs Malayalam translation
+  String get personalSetupContinue => 'Continue';
+  // TODO(l10n): needs Malayalam translation
+  String districtLabel(String districtKey) => districtKey;
+
   String get navHome => isMalayalam ? 'ഹോം' : 'Home';
   String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
