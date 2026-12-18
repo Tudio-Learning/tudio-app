@@ -57,11 +57,23 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
+  /// Setup screen heading from Figma "03 · Personal setup" (154:2633).
+  static const TextStyle headingSetup = TextStyle(
+    fontFamily: interFontFamily,
+    fontSize: 26,
+    height: 36 / 26,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -2.02,
+    leadingDistribution: TextLeadingDistribution.even,
+    color: AppColors.textPrimary,
+  );
+
   static const TextStyle bodyStrong = TextStyle(
     fontFamily: interFontFamily,
     fontSize: 15,
     height: 20 / 15,
     fontWeight: FontWeight.w700,
+    leadingDistribution: TextLeadingDistribution.even,
     color: AppColors.textPrimary,
   );
 
@@ -70,6 +82,7 @@ abstract final class AppTypography {
     fontSize: 15,
     height: 20 / 15,
     fontWeight: FontWeight.w500,
+    leadingDistribution: TextLeadingDistribution.even,
     color: AppColors.textPrimary,
   );
 
@@ -78,6 +91,7 @@ abstract final class AppTypography {
     fontSize: 13,
     height: 17 / 13,
     fontWeight: FontWeight.w500,
+    leadingDistribution: TextLeadingDistribution.even,
     color: AppColors.textPrimary,
   );
 
@@ -94,6 +108,7 @@ abstract final class AppTypography {
     fontSize: 12,
     height: 16 / 12,
     fontWeight: FontWeight.w600,
+    leadingDistribution: TextLeadingDistribution.even,
     color: AppColors.textPrimary,
   );
 
