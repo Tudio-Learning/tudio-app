@@ -77,5 +77,29 @@ void main() {
       );
       expect(material.color, AppColors.actionSelected);
     });
+    testWidgets('supports custom minHeight and iconContainerSize', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: AppCurriculumOption(
+              title: 'Kerala State Syllabus',
+              subtitle: 'SCERT · English & Malayalam medium',
+              leadingIcon: const Icon(Icons.menu_book),
+              selected: true,
+              selectedOverline: 'SELECTED',
+              minHeight: 80,
+              iconContainerSize: 36,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      final size = tester.getSize(find.byType(AppCurriculumOption));
+      expect(size.height, greaterThanOrEqualTo(80));
+    });
   });
 }

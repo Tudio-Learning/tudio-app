@@ -21,6 +21,12 @@ class AppClassTile extends StatelessWidget {
     required this.numberLabel,
     required this.selected,
     required this.onTap,
+    this.minWidth = AppSizes.control62,
+    this.minHeight = AppSizes.control62,
+    this.verticalPadding = AppSpacing.s12,
+    this.contentPadding,
+    this.labelSpacing = AppSpacing.s2,
+    this.numberStyle,
     this.semanticsLabel,
   });
 
@@ -28,6 +34,12 @@ class AppClassTile extends StatelessWidget {
   final String numberLabel;
   final bool selected;
   final VoidCallback? onTap;
+  final double minWidth;
+  final double minHeight;
+  final double verticalPadding;
+  final EdgeInsetsGeometry? contentPadding;
+  final double labelSpacing;
+  final TextStyle? numberStyle;
   final String? semanticsLabel;
 
   @override
@@ -51,9 +63,9 @@ class AppClassTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: _tileRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: AppSizes.control62,
-              minHeight: AppSizes.control62,
+            constraints: BoxConstraints(
+              minWidth: minWidth,
+              minHeight: minHeight,
             ),
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -63,13 +75,18 @@ class AppClassTile extends StatelessWidget {
                     : Border.all(color: AppColors.borderDefault),
               ),
               child: Stack(
+                alignment: Alignment.center,
                 children: [
                   Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s16,
-                        vertical: AppSpacing.s12,
-                      ),
+                      padding:
+                          contentPadding ??
+                          EdgeInsets.symmetric(
+                            horizontal: AppSpacing.s16,
+                            vertical: verticalPadding,
+                          ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -79,12 +96,11 @@ class AppClassTile extends StatelessWidget {
                               color: foregroundColor,
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.s2),
+                          SizedBox(height: labelSpacing),
                           Text(
                             numberLabel,
-                            style: AppTypography.headingSection.copyWith(
-                              color: foregroundColor,
-                            ),
+                            style: (numberStyle ?? AppTypography.headingSection)
+                                .copyWith(color: foregroundColor),
                           ),
                         ],
                       ),
