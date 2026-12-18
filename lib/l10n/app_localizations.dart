@@ -124,6 +124,38 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String districtLabel(String districtKey) => districtKey;
 
+  // Academic setup (04 · Academic setup)
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupStepBadge => 'STEP 2 / 2';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupProgressSemantics => 'Step 2 of 2';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupHeroPill => 'YOUR CURRICULUM';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupHeroTitle => 'Choose your\nlearning path';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupHeroSubtitle => 'Personalize your study experience.';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupSyllabusHeading => 'Syllabus';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupSelectedOverline => 'SELECTED';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupKeralaTitle => 'Kerala State Syllabus';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupKeralaSubtitle =>
+      'SCERT · English & Malayalam medium';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupTamilNaduTitle => 'Tamil Nadu State Board';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupTamilNaduSubtitle =>
+      'Samacheer Kalvi · Tamil & English Medium';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupClassHeading => 'Select your class';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupClassOverline => 'CLASS';
+  // TODO(l10n): needs Malayalam translation
+  String get academicSetupStartLearning => 'Start learning';
+
   String get navHome => isMalayalam ? 'ഹോം' : 'Home';
   String get navLearn => isMalayalam ? 'പഠിക്കുക' : 'Learn';
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';

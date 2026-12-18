@@ -15,6 +15,7 @@ import '../../features/daily_gk/presentation/screens/explore_landing_screen.dart
 import '../../features/downloads/presentation/screens/downloads_screen.dart';
 import '../../features/home/presentation/screens/home_dashboard_screen.dart';
 import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
+import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
 import '../config/app_config.dart';
@@ -58,6 +59,8 @@ Widget _buildGuardedPlaceholder(
       return const OtpVerificationScreen();
     case RoutePaths.onboardingGender:
       return const PersonalSetupScreen();
+    case RoutePaths.onboardingSyllabus:
+      return const AcademicSetupScreen();
     case RoutePaths.accountDeletion:
       return const AccountDeletionScreen();
     case RoutePaths.home:

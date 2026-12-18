@@ -11,6 +11,7 @@ import 'package:tudio_app/design_system/components/placeholder_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
+import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
@@ -229,6 +230,12 @@ void main() {
               find.byType(PersonalSetupScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display PersonalSetupScreen',
+            );
+          } else if (meta.path == RoutePaths.onboardingSyllabus) {
+            expect(
+              find.byType(AcademicSetupScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display AcademicSetupScreen',
             );
           } else if (implementedRoutes.contains(meta.path)) {
             expect(
