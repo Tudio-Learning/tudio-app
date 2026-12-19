@@ -48,10 +48,14 @@ class AppContextBadge extends StatelessWidget {
             horizontal: horizontalPadding,
             vertical: verticalPadding,
           ),
-          child: Text(
-            label,
-            style: (labelStyle ?? AppTypography.labelOverline).copyWith(
-              color: textColor,
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(
+              label,
+              style: (labelStyle ?? AppTypography.labelOverline).copyWith(
+                color: textColor,
+              ),
             ),
           ),
         ),

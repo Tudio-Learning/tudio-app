@@ -19,7 +19,22 @@ class AppSearchField extends StatelessWidget {
     this.onSubmitted,
     this.enabled = true,
     this.minHeight = AppSizes.control48,
+    this.maxHeight,
+    this.isDense = false,
     this.verticalContentPadding = AppSpacing.s12,
+    this.outlineGapPadding = 4.0,
+    this.textStyle,
+    this.hintStyle,
+    this.prefixIconSize = AppSizes.icon20,
+    this.prefixIconColor = AppColors.textQuiet,
+    this.prefixIconPadding = const EdgeInsets.only(
+      left: AppSpacing.s16,
+      right: AppSpacing.s8,
+    ),
+    this.prefixIconConstraints = const BoxConstraints(
+      minWidth: AppSizes.control44,
+      minHeight: AppSizes.control44,
+    ),
     this.semanticsLabel,
   });
 
@@ -30,11 +45,26 @@ class AppSearchField extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final bool enabled;
   final double minHeight;
+  final double? maxHeight;
+  final bool isDense;
   final double verticalContentPadding;
+  final double outlineGapPadding;
+  final TextStyle? textStyle;
+  final TextStyle? hintStyle;
+  final double prefixIconSize;
+  final Color prefixIconColor;
+  final EdgeInsetsGeometry prefixIconPadding;
+  final BoxConstraints prefixIconConstraints;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveTextStyle = (textStyle ?? AppTypography.bodyDefault)
+        .copyWith(color: enabled ? AppColors.textPrimary : AppColors.textQuiet);
+    final effectiveHintStyle =
+        hintStyle ??
+        AppTypography.bodyDefault.copyWith(color: AppColors.textQuiet);
+
     return Semantics(
       textField: true,
       enabled: enabled,
@@ -46,47 +76,44 @@ class AppSearchField extends StatelessWidget {
         onChanged: onChanged,
         onSubmitted: onSubmitted,
         textInputAction: TextInputAction.search,
-        style: AppTypography.bodyDefault.copyWith(
-          color: enabled ? AppColors.textPrimary : AppColors.textQuiet,
-        ),
+        style: effectiveTextStyle,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: AppTypography.bodyDefault.copyWith(
-            color: AppColors.textQuiet,
-          ),
+          hintStyle: effectiveHintStyle,
+          isDense: isDense,
           filled: true,
           fillColor: AppColors.surfaceCard,
-          constraints: BoxConstraints(minHeight: minHeight),
+          constraints: BoxConstraints(
+            minHeight: minHeight,
+            maxHeight: maxHeight ?? double.infinity,
+          ),
           contentPadding: EdgeInsets.symmetric(
             horizontal: AppSpacing.s16,
             vertical: verticalContentPadding,
           ),
-          prefixIcon: const Padding(
-            padding: EdgeInsets.only(
-              left: AppSpacing.s16,
-              right: AppSpacing.s8,
-            ),
+          prefixIcon: Padding(
+            padding: prefixIconPadding,
             child: Icon(
               Icons.search,
-              size: AppSizes.icon20,
-              color: AppColors.textQuiet,
+              size: prefixIconSize,
+              color: prefixIconColor,
             ),
           ),
-          prefixIconConstraints: const BoxConstraints(
-            minWidth: AppSizes.control44,
-            minHeight: AppSizes.control44,
-          ),
-          border: const OutlineInputBorder(
+          prefixIconConstraints: prefixIconConstraints,
+          border: OutlineInputBorder(
             borderRadius: _pillRadius,
-            borderSide: BorderSide(color: AppColors.borderDefault),
+            borderSide: const BorderSide(color: AppColors.borderDefault),
+            gapPadding: outlineGapPadding,
           ),
-          enabledBorder: const OutlineInputBorder(
+          enabledBorder: OutlineInputBorder(
             borderRadius: _pillRadius,
-            borderSide: BorderSide(color: AppColors.borderDefault),
+            borderSide: const BorderSide(color: AppColors.borderDefault),
+            gapPadding: outlineGapPadding,
           ),
-          focusedBorder: const OutlineInputBorder(
+          focusedBorder: OutlineInputBorder(
             borderRadius: _pillRadius,
-            borderSide: BorderSide(color: AppColors.borderFocus),
+            borderSide: const BorderSide(color: AppColors.borderFocus),
+            gapPadding: outlineGapPadding,
           ),
         ),
       ),

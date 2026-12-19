@@ -12,7 +12,11 @@ class AppScreenBar extends StatelessWidget {
     required this.title,
     this.onBack,
     this.backSemanticsLabel,
+    this.backButtonKey,
+    this.titleKey,
     this.titleStyle,
+    this.leadingGap = AppSpacing.s12,
+    this.trailingGap = AppSpacing.s12,
     this.trailing,
   }) : assert(
          onBack == null ||
@@ -23,7 +27,11 @@ class AppScreenBar extends StatelessWidget {
   final String title;
   final VoidCallback? onBack;
   final String? backSemanticsLabel;
+  final Key? backButtonKey;
+  final Key? titleKey;
   final TextStyle? titleStyle;
+  final double leadingGap;
+  final double trailingGap;
   final Widget? trailing;
 
   @override
@@ -34,19 +42,21 @@ class AppScreenBar extends StatelessWidget {
         children: [
           if (onBack != null) ...[
             AppIconButton(
+              key: backButtonKey,
               icon: Icons.chevron_left,
               semanticLabel: backSemanticsLabel!,
               onPressed: onBack,
             ),
-            const SizedBox(width: AppSpacing.s12),
+            SizedBox(width: leadingGap),
           ],
           Expanded(
-            child: Text(title, style: titleStyle ?? AppTypography.headingCard),
+            child: Text(
+              title,
+              key: titleKey,
+              style: titleStyle ?? AppTypography.headingCard,
+            ),
           ),
-          if (trailing != null) ...[
-            const SizedBox(width: AppSpacing.s12),
-            trailing!,
-          ],
+          if (trailing != null) ...[SizedBox(width: trailingGap), trailing!],
         ],
       ),
     );
