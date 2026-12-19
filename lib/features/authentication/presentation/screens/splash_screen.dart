@@ -1,5 +1,7 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/router/route_names.dart';
 import '../../../../design_system/tokens/app_colors.dart';
 import '../../../../design_system/tokens/app_gradients.dart';
 import '../../../../design_system/tokens/app_spacing.dart';
@@ -30,6 +32,15 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   AnimationController? _controller;
   bool _didPrecache = false;
+  bool _didNavigate = false;
+
+  void _navigateNext() {
+    if (!mounted || _didNavigate) return;
+    final router = GoRouter.maybeOf(context);
+    if (router == null) return;
+    _didNavigate = true;
+    router.go(RoutePaths.login);
+  }
 
   @override
   void didChangeDependencies() {
@@ -59,13 +70,22 @@ class _SplashScreenState extends State<SplashScreen>
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller?.dispose();
       _controller = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _navigateNext());
       return;
     }
 
-    _controller ??= AnimationController(
-      vsync: this,
-      duration: splashTotalDuration,
-    )..forward();
+    if (_controller == null) {
+      _controller = AnimationController(
+        vsync: this,
+        duration: splashTotalDuration,
+      );
+      _controller!.addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          _navigateNext();
+        }
+      });
+      _controller!.forward();
+    }
   }
 
   @override
