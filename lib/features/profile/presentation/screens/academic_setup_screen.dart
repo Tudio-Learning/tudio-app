@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/config/app_config.dart';
+import '../../../../app/router/route_guards.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../design_system/components/app_class_tile.dart';
 import '../../../../design_system/components/app_context_badge.dart';
@@ -75,8 +76,18 @@ class AcademicSetupScreen extends ConsumerWidget {
     }
   }
 
-  void _onStartLearning(BuildContext context) {
-    context.go(RoutePaths.onboardingLanguage);
+  void _onStartLearning(BuildContext context, WidgetRef ref) {
+    final currentGuard = ref.read(routeGuardStateProvider);
+    ref
+        .read(routeGuardStateProvider.notifier)
+        .setState(
+          RouteGuardState(
+            authStatus: currentGuard.authStatus,
+            onboardingStatus: OnboardingStatus.completed,
+            entitlementStatus: currentGuard.entitlementStatus,
+          ),
+        );
+    context.go(RoutePaths.home);
   }
 
   @override
@@ -326,7 +337,7 @@ class AcademicSetupScreen extends ConsumerWidget {
                 arrowSize: _primaryArrowSize,
                 arrowEndPadding: _primaryArrowEndPadding,
                 onPressed: setupState.isAcademicValid
-                    ? () => _onStartLearning(context)
+                    ? () => _onStartLearning(context, ref)
                     : null,
               ),
             ),

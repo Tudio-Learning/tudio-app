@@ -94,9 +94,9 @@ Widget _buildAcademicApp({
         },
       ),
       GoRoute(
-        path: RoutePaths.onboardingLanguage,
+        path: RoutePaths.home,
         builder: (context, state) =>
-            const Scaffold(body: SizedBox(key: ValueKey('language-route'))),
+            const Scaffold(body: SizedBox(key: ValueKey('home-route'))),
       ),
     ],
   );
@@ -173,7 +173,7 @@ void main() {
       );
     });
 
-    testWidgets('enforces Feb 2027 flags and navigates to onboardingLanguage', (
+    testWidgets('enforces Feb 2027 flags and navigates to home', (
       tester,
     ) async {
       await tester.pumpWidget(_buildAcademicApp());
@@ -218,7 +218,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('academic-start-button')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('language-route')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-route')), findsOneWidget);
     });
 
     testWidgets('allows June 2027 options when flags are enabled', (
