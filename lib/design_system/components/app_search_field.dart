@@ -18,6 +18,8 @@ class AppSearchField extends StatelessWidget {
     this.onChanged,
     this.onSubmitted,
     this.enabled = true,
+    this.minHeight = AppSizes.control48,
+    this.verticalContentPadding = AppSpacing.s12,
     this.semanticsLabel,
   });
 
@@ -27,6 +29,8 @@ class AppSearchField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final bool enabled;
+  final double minHeight;
+  final double verticalContentPadding;
   final String? semanticsLabel;
 
   @override
@@ -52,10 +56,10 @@ class AppSearchField extends StatelessWidget {
           ),
           filled: true,
           fillColor: AppColors.surfaceCard,
-          constraints: const BoxConstraints(minHeight: AppSizes.control48),
-          contentPadding: const EdgeInsets.symmetric(
+          constraints: BoxConstraints(minHeight: minHeight),
+          contentPadding: EdgeInsets.symmetric(
             horizontal: AppSpacing.s16,
-            vertical: AppSpacing.s12,
+            vertical: verticalContentPadding,
           ),
           prefixIcon: const Padding(
             padding: EdgeInsets.only(

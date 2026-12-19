@@ -28,22 +28,33 @@ class AppPageScaffold extends StatelessWidget {
 
 /// Reusable section header.
 class AppSectionHeader extends StatelessWidget {
-  const AppSectionHeader({super.key, required this.title, this.trailing});
+  const AppSectionHeader({
+    super.key,
+    required this.title,
+    this.trailing,
+    this.titleStyle,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.xs,
+    ),
+  });
 
   final String title;
   final Widget? trailing;
+  final TextStyle? titleStyle;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
+      padding: padding,
       child: Row(
         children: [
           Expanded(
-            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+            child: Text(
+              title,
+              style: titleStyle ?? Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           ?trailing,
         ],
