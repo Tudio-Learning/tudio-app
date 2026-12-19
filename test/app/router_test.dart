@@ -11,6 +11,7 @@ import 'package:tudio_app/design_system/components/placeholder_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
+import 'package:tudio_app/features/home/presentation/screens/home_dashboard_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 
@@ -185,7 +186,12 @@ void main() {
 
         for (final meta in AppRouteRegistry.all) {
           router.go(meta.path);
-          await tester.pumpAndSettle();
+          if (meta.path == RoutePaths.splash) {
+            await tester.pump();
+            await tester.pump();
+          } else {
+            await tester.pumpAndSettle();
+          }
 
           final expectedTitle = meta.isEnabledFor(flags)
               ? meta.title
@@ -230,6 +236,12 @@ void main() {
               find.byType(PersonalSetupScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display PersonalSetupScreen',
+            );
+          } else if (meta.path == RoutePaths.home) {
+            expect(
+              find.byType(HomeDashboardScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display HomeDashboardScreen',
             );
           } else if (meta.path == RoutePaths.onboardingSyllabus) {
             expect(
@@ -286,17 +298,17 @@ void main() {
 
       container.read(appRouterProvider).go(RoutePaths.home);
       await tester.pumpAndSettle();
-      expect(find.text('Home Dashboard'), findsOneWidget);
+      expect(find.byType(HomeDashboardScreen), findsOneWidget);
 
       await tester.tap(find.text('Learn'));
       await tester.pumpAndSettle();
       expect(find.text('Learn Landing'), findsOneWidget);
 
-      await tester.tap(find.text('Tests'));
+      await tester.tap(find.text('Revise'));
       await tester.pumpAndSettle();
       expect(find.text('Tests Dashboard'), findsOneWidget);
 
-      await tester.tap(find.text('Explore'));
+      await tester.tap(find.text('GK'));
       await tester.pumpAndSettle();
       expect(find.text('Explore Landing'), findsOneWidget);
 
