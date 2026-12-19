@@ -28,6 +28,14 @@ class AppTextField extends StatelessWidget {
     this.enabled = true,
     this.obscureText = false,
     this.maxLines = 1,
+    this.minHeight = AppSizes.control56,
+    this.borderRadius,
+    this.helperStyle,
+    this.helperSpacing = AppSpacing.s6,
+    this.horizontalContentPadding = AppSpacing.s16,
+    this.outlineGapPadding = 4.0,
+    this.hintColor,
+    this.inputKey,
     this.semanticsLabel,
   });
 
@@ -45,11 +53,20 @@ class AppTextField extends StatelessWidget {
   final bool enabled;
   final bool obscureText;
   final int? maxLines;
+  final double minHeight;
+  final BorderRadius? borderRadius;
+  final TextStyle? helperStyle;
+  final double helperSpacing;
+  final double horizontalContentPadding;
+  final double outlineGapPadding;
+  final Color? hintColor;
+  final Key? inputKey;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final hasError = errorText != null && errorText!.isNotEmpty;
+    final resolvedRadius = borderRadius ?? _fieldRadius;
     final fillColor = hasError
         ? AppColors.errorSurface
         : AppColors.surfaceCanvas;
@@ -75,6 +92,7 @@ class AppTextField extends StatelessWidget {
             const SizedBox(height: AppSpacing.s8),
           ],
           TextFormField(
+            key: inputKey,
             controller: controller,
             focusNode: focusNode,
             keyboardType: keyboardType,
@@ -91,11 +109,7 @@ class AppTextField extends StatelessWidget {
             decoration: InputDecoration(
               hintText: hintText,
               hintStyle: AppTypography.bodyDefault.copyWith(
-                color: AppColors.textQuiet,
-              ),
-              helperText: helperText,
-              helperStyle: AppTypography.labelMetadata.copyWith(
-                color: AppColors.textSecondary,
+                color: hintColor ?? AppColors.textQuiet,
               ),
               errorText: errorText,
               errorStyle: AppTypography.labelMetadata.copyWith(
@@ -103,37 +117,53 @@ class AppTextField extends StatelessWidget {
               ),
               filled: true,
               fillColor: fillColor,
-              constraints: const BoxConstraints(minHeight: AppSizes.control56),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s16,
-                vertical: AppSpacing.s16,
+              constraints: BoxConstraints(minHeight: minHeight),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: horizontalContentPadding,
+                vertical: AppSpacing.s12,
               ),
               border: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(color: defaultBorderColor),
+                gapPadding: outlineGapPadding,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(color: defaultBorderColor),
+                gapPadding: outlineGapPadding,
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: _fieldRadius,
+                borderRadius: resolvedRadius,
                 borderSide: BorderSide(
                   color: hasError
                       ? AppColors.errorBorder
                       : AppColors.borderFocus,
                 ),
+                gapPadding: outlineGapPadding,
               ),
-              errorBorder: const OutlineInputBorder(
-                borderRadius: _fieldRadius,
-                borderSide: BorderSide(color: AppColors.errorBorder),
+              errorBorder: OutlineInputBorder(
+                borderRadius: resolvedRadius,
+                borderSide: const BorderSide(color: AppColors.errorBorder),
+                gapPadding: outlineGapPadding,
               ),
-              focusedErrorBorder: const OutlineInputBorder(
-                borderRadius: _fieldRadius,
-                borderSide: BorderSide(color: AppColors.errorBorder),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: resolvedRadius,
+                borderSide: const BorderSide(color: AppColors.errorBorder),
+                gapPadding: outlineGapPadding,
               ),
             ),
           ),
+          if (!hasError && helperText != null && helperText!.isNotEmpty) ...[
+            SizedBox(height: helperSpacing),
+            Text(
+              helperText!,
+              style:
+                  helperStyle ??
+                  AppTypography.labelMetadata.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+            ),
+          ],
         ],
       ),
     );

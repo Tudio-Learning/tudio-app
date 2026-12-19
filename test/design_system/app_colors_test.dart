@@ -61,5 +61,24 @@ void main() {
       expect(AppGradients.brandLaunch.begin, Alignment.topCenter);
       expect(AppGradients.brandLaunch.end, Alignment.bottomCenter);
     });
+
+    test('loginBackground gradient uses 202.14deg alignment and stops', () {
+      expect(AppGradients.loginBackground.colors, const [
+        ColorPalette.loginBgTop,
+        ColorPalette.loginBgMid,
+        ColorPalette.loginBgBottom,
+      ]);
+      expect(AppGradients.loginBackground.stops, const [
+        0.2964,
+        0.4481,
+        0.8794,
+      ]);
+      final begin = AppGradients.loginBackground.begin as Alignment;
+      final end = AppGradients.loginBackground.end as Alignment;
+      expect(begin.x, closeTo(0.672326, 0.0001));
+      expect(begin.y, closeTo(-1.087730, 0.0001));
+      expect(end.x, closeTo(-0.672326, 0.0001));
+      expect(end.y, closeTo(1.087730, 0.0001));
+    });
   });
 }

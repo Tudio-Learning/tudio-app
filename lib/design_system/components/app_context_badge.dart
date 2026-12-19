@@ -15,11 +15,17 @@ class AppContextBadge extends StatelessWidget {
     super.key,
     required this.label,
     this.tone = AppContextBadgeTone.neutral,
+    this.labelStyle,
+    this.horizontalPadding = AppSpacing.s12,
+    this.verticalPadding = AppSpacing.s4,
     this.semanticsLabel,
   });
 
   final String label;
   final AppContextBadgeTone tone;
+  final TextStyle? labelStyle;
+  final double horizontalPadding;
+  final double verticalPadding;
   final String? semanticsLabel;
 
   @override
@@ -38,13 +44,15 @@ class AppContextBadge extends StatelessWidget {
           borderRadius: _pillRadius,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s12,
-            vertical: AppSpacing.s4,
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalPadding,
+            vertical: verticalPadding,
           ),
           child: Text(
             label,
-            style: AppTypography.labelOverline.copyWith(color: textColor),
+            style: (labelStyle ?? AppTypography.labelOverline).copyWith(
+              color: textColor,
+            ),
           ),
         ),
       ),

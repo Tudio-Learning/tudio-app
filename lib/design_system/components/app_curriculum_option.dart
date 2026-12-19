@@ -19,6 +19,13 @@ class AppCurriculumOption extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.selectedOverline,
+    this.minHeight = AppSizes.control62,
+    this.iconContainerSize = AppSizes.control32,
+    this.padding = const EdgeInsets.all(AppSpacing.s16),
+    this.unselectedIconBackgroundColor,
+    this.titleStyle,
+    this.borderRadius,
+    this.showSelectedBorder = true,
     this.semanticsLabel,
   });
 
@@ -28,16 +35,24 @@ class AppCurriculumOption extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
   final String? selectedOverline;
+  final double minHeight;
+  final double iconContainerSize;
+  final EdgeInsetsGeometry padding;
+  final Color? unselectedIconBackgroundColor;
+  final TextStyle? titleStyle;
+  final BorderRadius? borderRadius;
+  final bool showSelectedBorder;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedRadius = borderRadius ?? _cardRadius;
     final backgroundColor = selected
         ? AppColors.actionSelected
         : AppColors.surfaceCard;
-    final borderColor = selected
-        ? AppColors.borderFocus
-        : AppColors.borderDefault;
+    final border = selected
+        ? (showSelectedBorder ? Border.all(color: AppColors.borderFocus) : null)
+        : Border.all(color: AppColors.borderDefault);
     final showOverline =
         selected && selectedOverline != null && selectedOverline!.isNotEmpty;
 
@@ -48,25 +63,25 @@ class AppCurriculumOption extends StatelessWidget {
       label: semanticsLabel ?? title,
       child: Material(
         color: backgroundColor,
-        borderRadius: _cardRadius,
+        borderRadius: resolvedRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: _cardRadius,
+          borderRadius: resolvedRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.control62),
+            constraints: BoxConstraints(minHeight: minHeight),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: _cardRadius,
-                border: Border.all(color: borderColor),
+                borderRadius: resolvedRadius,
+                border: border,
               ),
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s16),
+                padding: padding,
                 child: Row(
                   children: [
                     if (selected)
                       Container(
-                        width: AppSizes.control32,
-                        height: AppSizes.control32,
+                        width: iconContainerSize,
+                        height: iconContainerSize,
                         decoration: const BoxDecoration(
                           color: AppColors.actionAccent,
                           shape: BoxShape.circle,
@@ -78,11 +93,15 @@ class AppCurriculumOption extends StatelessWidget {
                         ),
                       )
                     else
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minWidth: AppSizes.control32,
-                          minHeight: AppSizes.control32,
-                        ),
+                      Container(
+                        width: iconContainerSize,
+                        height: iconContainerSize,
+                        decoration: unselectedIconBackgroundColor != null
+                            ? BoxDecoration(
+                                color: unselectedIconBackgroundColor,
+                                shape: BoxShape.circle,
+                              )
+                            : null,
                         child: Center(child: leadingIcon),
                       ),
                     const SizedBox(width: AppSpacing.s12),
@@ -100,7 +119,10 @@ class AppCurriculumOption extends StatelessWidget {
                             ),
                             const SizedBox(height: AppSpacing.s2),
                           ],
-                          Text(title, style: AppTypography.headingCard),
+                          Text(
+                            title,
+                            style: titleStyle ?? AppTypography.headingCard,
+                          ),
                           const SizedBox(height: AppSpacing.s2),
                           Text(
                             subtitle,

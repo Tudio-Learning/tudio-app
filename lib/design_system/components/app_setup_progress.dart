@@ -13,11 +13,15 @@ class AppSetupProgress extends StatelessWidget {
     required this.steps,
     required this.currentStep,
     required this.semanticsLabel,
+    this.gap = AppSpacing.s8,
+    this.inactiveColor = AppColors.progressTrack,
   }) : assert(steps > 0, 'steps must be greater than 0');
 
   final int steps;
   final int currentStep;
   final String semanticsLabel;
+  final double gap;
+  final Color inactiveColor;
 
   @override
   Widget build(BuildContext context) {
@@ -30,15 +34,11 @@ class AppSetupProgress extends StatelessWidget {
           final isFilled = index < clampedStep;
           return Expanded(
             child: Padding(
-              padding: EdgeInsets.only(
-                right: index < steps - 1 ? AppSpacing.s8 : 0,
-              ),
+              padding: EdgeInsets.only(right: index < steps - 1 ? gap : 0),
               child: Container(
                 height: AppSpacing.s4,
                 decoration: BoxDecoration(
-                  color: isFilled
-                      ? AppColors.actionAccent
-                      : AppColors.progressTrack,
+                  color: isFilled ? AppColors.actionAccent : inactiveColor,
                   borderRadius: _pillRadius,
                 ),
               ),

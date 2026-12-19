@@ -75,5 +75,26 @@ void main() {
       );
       expect(material.color, AppColors.actionPrimary);
     });
+    testWidgets('supports custom minWidth and minHeight', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: AppClassTile(
+              overlineLabel: 'CLASS',
+              numberLabel: '10',
+              selected: true,
+              minWidth: 110,
+              minHeight: 84,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      final size = tester.getSize(find.byType(AppClassTile));
+      expect(size.width, closeTo(110, 0.5));
+      expect(size.height, closeTo(84, 0.5));
+    });
   });
 }

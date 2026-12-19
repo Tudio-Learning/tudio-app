@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tudio_app/design_system/components/app_text_field.dart';
 import 'package:tudio_app/design_system/theme/app_theme.dart';
+import 'package:tudio_app/design_system/tokens/app_colors.dart';
+import 'package:tudio_app/design_system/typography/app_typography.dart';
 
 void main() {
   group('AppTextField', () {
@@ -35,5 +37,32 @@ void main() {
       expect(controller.text, 'Ananya');
       expect(changed, 'Ananya');
     });
+    testWidgets(
+      'supports minHeight, borderRadius, helperStyle, and hintColor',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: const Scaffold(
+              body: AppTextField(
+                inputKey: ValueKey('test-input-box'),
+                hintText: 'Enter your full name',
+                helperText: 'Helper',
+                minHeight: 50,
+                borderRadius: BorderRadius.all(Radius.circular(15)),
+                helperStyle: AppTypography.bodySmall,
+                hintColor: AppColors.textSecondary,
+              ),
+            ),
+          ),
+        );
+
+        final fieldHeight = tester
+            .getSize(find.byKey(const ValueKey('test-input-box')))
+            .height;
+        expect(fieldHeight, closeTo(50, 1.0));
+        expect(find.text('Helper'), findsOneWidget);
+      },
+    );
   });
 }

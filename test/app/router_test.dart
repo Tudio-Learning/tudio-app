@@ -8,6 +8,11 @@ import 'package:tudio_app/app/router/app_router.dart';
 import 'package:tudio_app/app/router/route_guards.dart';
 import 'package:tudio_app/app/router/route_names.dart';
 import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
+import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
+import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
+import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
   _TestRouteGuardNotifier(this._initial);
@@ -60,7 +65,7 @@ void main() {
       container.read(appRouterProvider).go(RoutePaths.home);
       await tester.pumpAndSettle();
 
-      expect(find.text('Phone Login'), findsOneWidget);
+      expect(find.byType(PhoneLoginScreen), findsOneWidget);
     });
 
     testWidgets(
@@ -93,7 +98,7 @@ void main() {
         container.read(appRouterProvider).go(RoutePaths.home);
         await tester.pumpAndSettle();
 
-        expect(find.text('Gender'), findsOneWidget);
+        expect(find.byType(PersonalSetupScreen), findsOneWidget);
       },
     );
 
@@ -202,7 +207,37 @@ void main() {
             RoutePaths.explore,
           };
 
-          if (implementedRoutes.contains(meta.path)) {
+          if (meta.path == RoutePaths.splash) {
+            expect(
+              find.byType(SplashScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display SplashScreen',
+            );
+          } else if (meta.path == RoutePaths.login) {
+            expect(
+              find.byType(PhoneLoginScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display PhoneLoginScreen',
+            );
+          } else if (meta.path == RoutePaths.otpVerification) {
+            expect(
+              find.byType(OtpVerificationScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display OtpVerificationScreen',
+            );
+          } else if (meta.path == RoutePaths.onboardingGender) {
+            expect(
+              find.byType(PersonalSetupScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display PersonalSetupScreen',
+            );
+          } else if (meta.path == RoutePaths.onboardingSyllabus) {
+            expect(
+              find.byType(AcademicSetupScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display AcademicSetupScreen',
+            );
+          } else if (implementedRoutes.contains(meta.path)) {
             expect(
               find.text(expectedTitle),
               findsOneWidget,
@@ -269,5 +304,41 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Profile'), findsAtLeastNWidgets(1));
     });
+
+    testWidgets(
+      'guard update during OTP verification does not reset router to splash',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [appConfigProvider.overrideWithValue(_febConfig())],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const TudioApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final router = container.read(appRouterProvider);
+        router.go(RoutePaths.otpVerification);
+        await tester.pumpAndSettle();
+
+        container
+            .read(routeGuardStateProvider.notifier)
+            .setState(
+              const RouteGuardState(
+                authStatus: AuthSessionStatus.authenticated,
+                onboardingStatus: OnboardingStatus.incomplete,
+                entitlementStatus: EntitlementStatus.loading,
+              ),
+            );
+        router.go(RoutePaths.onboardingGender);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PersonalSetupScreen), findsOneWidget);
+      },
+    );
   });
 }

@@ -41,4 +41,26 @@ abstract final class ColorPalette {
   static const Color peach100 = Color(0xFFFFE4D3);
   static const Color peach150 = Color(0xFFFFE5CF);
   static const Color orange800 = Color(0xFF874018);
+
+  // Splash-only colors from Figma "00 · Tudio splash" (node 292:838).
+  static const Color splashBgTop = Color(0xFFFCFDFF);
+  static const Color splashBgMid = Color(0xFFF7FAFF);
+  static const Color splashBgBottom = Color(0xFFEEF4FF);
+  static const Color splashAtmosphereInner = Color(0xFFBBD5FF);
+  static const Color splashAtmosphereMid = Color(0xFFCBDFFF);
+  static const Color splashAtmosphereOuter = Color(0xFFDFEBFF);
+  static const Color splashAfterglowInner = Color(0xFFA6C6FF);
+  static const Color splashAfterglowMid = Color(0xFFB9D2FF);
+  static const Color splashAfterglowOuter = Color(0xFFCEE1FF);
+  static const Color splashSignalEdge = Color(0xFF75A4F5);
+  static const Color splashSignalPeak = Color(0xFF518AEA);
+  static const Color splashParticleBlue = Color(0xFF377BFB);
+  static const Color splashParticleSky = Color(0xFF78AAFA);
+  static const Color splashParticleIce = Color(0xFF8DB9FF);
+  static const Color splashParticleMid = Color(0xFF5B95F7);
+
+  // Login-only gradient stops from Figma "01 · Get started" (node 154:764).
+  static const Color loginBgTop = Color(0xFF2459F5);
+  static const Color loginBgMid = Color(0xFF204FDA);
+  static const Color loginBgBottom = Color(0xFF15348F);
 }
