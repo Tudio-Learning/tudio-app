@@ -18,6 +18,7 @@ import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
+import '../../features/subjects/presentation/screens/subjects_screen.dart';
 import '../config/app_config.dart';
 import '../config/feature_flags.dart';
 import 'app_shell.dart';
@@ -66,7 +67,7 @@ Widget _buildGuardedPlaceholder(
     case RoutePaths.home:
       return const HomeDashboardScreen();
     case RoutePaths.learn:
-      return const SubjectListScreen(title: 'Learn Landing');
+      return const SubjectsScreen();
     case RoutePaths.subjectList:
       return const SubjectListScreen();
     case RoutePaths.chapterList:

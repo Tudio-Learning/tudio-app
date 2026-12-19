@@ -220,6 +220,31 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get homeLoadError => 'Unable to load home summary.';
 
+  // Subjects screen (06 · Subjects)
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsAppBarTitle => 'Subject library';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsBackSemantics => 'Back';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsClassBadge => 'CLASS 10';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsOverline => 'KERALA STATE SYLLABUS';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsHeading => 'Explore subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSubtitle => 'Choose a subject to keep learning.';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSearchHint => 'Filter subjects...';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSearchSemantics => 'Filter subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsEnglishTitle => 'English';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsEnglishSubtitle => 'Prose, Poetry & Grammar';
+  String get subjectsMalayalamTitle => 'മലയാളം';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsMalayalamSubtitle => 'Malayalam Literature';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

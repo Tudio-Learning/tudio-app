@@ -14,6 +14,7 @@ import 'package:tudio_app/features/authentication/presentation/screens/splash_sc
 import 'package:tudio_app/features/home/presentation/screens/home_dashboard_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
+import 'package:tudio_app/features/subjects/presentation/screens/subjects_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
   _TestRouteGuardNotifier(this._initial);
@@ -243,6 +244,12 @@ void main() {
               findsOneWidget,
               reason: 'Route ${meta.path} should display HomeDashboardScreen',
             );
+          } else if (meta.path == RoutePaths.learn) {
+            expect(
+              find.byType(SubjectsScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display SubjectsScreen',
+            );
           } else if (meta.path == RoutePaths.onboardingSyllabus) {
             expect(
               find.byType(AcademicSetupScreen),
@@ -302,7 +309,7 @@ void main() {
 
       await tester.tap(find.text('Learn'));
       await tester.pumpAndSettle();
-      expect(find.text('Learn Landing'), findsOneWidget);
+      expect(find.byType(SubjectsScreen), findsOneWidget);
 
       await tester.tap(find.text('Revise'));
       await tester.pumpAndSettle();
