@@ -43,6 +43,19 @@ String? evaluateRouteRedirect({
   required RouteGuardState guardState,
   required FeatureFlags flags,
 }) {
+  if (targetLocation.startsWith('/subjects/')) {
+    if (guardState.authStatus == AuthSessionStatus.loading) {
+      return RoutePaths.splash;
+    }
+    if (guardState.authStatus != AuthSessionStatus.authenticated) {
+      return RoutePaths.login;
+    }
+    if (guardState.onboardingStatus != OnboardingStatus.completed) {
+      return RoutePaths.onboardingGender;
+    }
+    return null;
+  }
+
   final metadata = AppRouteRegistry.findByPath(targetLocation);
   if (metadata == null) {
     return RoutePaths.home;

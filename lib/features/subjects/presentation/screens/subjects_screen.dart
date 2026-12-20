@@ -10,6 +10,7 @@ import '../../../../design_system/tokens/app_colors.dart';
 import '../../../../design_system/tokens/app_spacing.dart';
 import '../../../../design_system/typography/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/subject_catalog.dart';
 import '../models/subject_item.dart';
 import '../widgets/subject_card.dart';
 
@@ -222,7 +223,9 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                         subtitle: items[i].localizedSubtitle(l10n),
                         onTap: widget.onSubjectTap != null
                             ? () => widget.onSubjectTap!(items[i])
-                            : null,
+                            : () => context.push(
+                                '/subjects/${subjectSlugForExploreId(items[i].id)}',
+                              ),
                       ),
                     ],
                   ],
