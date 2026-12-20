@@ -68,6 +68,7 @@ Widget _buildHomeApp({
         RoutePaths.searchResults,
         RoutePaths.explore,
         RoutePaths.audioPlayer,
+        RoutePaths.learn,
         RoutePaths.subjectList,
         RoutePaths.chapterList,
       ])
@@ -186,7 +187,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('home-view-all-button')));
       await tester.pumpAndSettle();
       expect(
-        find.byKey(const ValueKey('route-/learn/subjects')),
+        find.byKey(const ValueKey('route-/learn')),
         findsOneWidget,
       );
     });
