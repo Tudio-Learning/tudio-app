@@ -245,6 +245,44 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get subjectsMalayalamSubtitle => 'Malayalam Literature';
 
+  // Subject detail screen (07 · Physics chapters template)
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailBackTitle => 'Subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailClassBadge => 'CLASS 10 · SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailHeroPill => 'SUBJECT OVERVIEW';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailSyllabusName => 'Kerala SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailOverallProgress => 'Overall progress';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailTabChapters => 'Chapters';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailTabRevision => 'Revision';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusCompleted => 'Completed';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusInProgress => 'In progress';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusNotStarted => 'Not started';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailPillDone => 'Done';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailPillResume => 'Resume';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailMockTestsTitle => 'Chapter mock tests';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailContinueChapter => 'Continue chapter';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailChaptersSubline(int count) =>
+      '$count chapters · $subjectDetailSyllabusName';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailMockTestsSubtitle(int count) =>
+      '$count SCERT practice tests available';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailVoicesLabel(int count) => '$count audio voices';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

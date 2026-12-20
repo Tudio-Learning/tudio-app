@@ -63,4 +63,12 @@ abstract final class ColorPalette {
   static const Color loginBgTop = Color(0xFF2459F5);
   static const Color loginBgMid = Color(0xFF204FDA);
   static const Color loginBgBottom = Color(0xFF15348F);
+
+  // Subject detail colors from Figma "07 · Physics chapters".
+  static const Color subjectHeroBgBottom = Color(0xFF14348E);
+  static const Color subjectTabTrack = Color(0xFFE7EFFC);
+  static const Color subjectTabBorder = Color(0xFFCFDEF8);
+  static const Color subjectTabActiveStart = Color(0xFF1D4BC8);
+  static const Color subjectWaveDot = Color(0xFF285FFF);
+  static const Color subjectWaveAxis = Color(0xFF102453);
 }
