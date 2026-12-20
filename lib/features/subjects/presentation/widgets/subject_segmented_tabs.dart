@@ -60,9 +60,14 @@ class SubjectSegmentedTabs extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final pillWidth = (constraints.maxWidth - _pillInnerGap) / 2;
+          final animDuration = MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 200);
           return Stack(
             children: [
-              Positioned(
+              AnimatedPositioned(
+                duration: animDuration,
+                curve: Curves.easeOutCubic,
                 left: isFirstSelected ? 0 : pillWidth + _pillInnerGap,
                 top: 0,
                 bottom: 0,

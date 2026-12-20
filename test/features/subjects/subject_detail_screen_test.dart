@@ -368,7 +368,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('detail-tab-revision')));
         await tester.pump();
         expect(
-          find.byKey(const ValueKey('detail-revision-stub')),
+          find.byKey(const ValueKey('detail-revision-row-quick')),
           findsOneWidget,
         );
         expect(

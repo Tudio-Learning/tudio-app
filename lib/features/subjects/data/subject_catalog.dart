@@ -26,6 +26,22 @@ class SubjectChapter {
   final ChapterIconKind iconKind;
 }
 
+/// Revision tab metadata for a subject (shared single model with Explore/Chapters).
+@immutable
+class SubjectRevisionData {
+  const SubjectRevisionData({
+    required this.videoCount,
+    required this.hasNotes,
+    required this.mockTestsCount,
+    required this.hasImportantQuestions,
+  });
+
+  final int videoCount;
+  final bool hasNotes;
+  final int mockTestsCount;
+  final bool hasImportantQuestions;
+}
+
 /// Complete subject detail definition reusing [SubjectItem] from Explore
 /// as the single source of truth for percent, color, and icon asset.
 @immutable
@@ -35,6 +51,7 @@ class SubjectDetailData {
     required this.exploreItem,
     required this.chapters,
     required this.mockTestsCount,
+    required this.revision,
   });
 
   /// Lowercase route slug used in `/subjects/:subjectId`.
@@ -45,6 +62,7 @@ class SubjectDetailData {
 
   final List<SubjectChapter> chapters;
   final int mockTestsCount;
+  final SubjectRevisionData revision;
 
   String get id => exploreItem.id;
   int get percent => exploreItem.percent;
@@ -139,6 +157,13 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'mathematics',
     exploreItem: _exploreItemById('math'),
     mockTestsCount: 5,
+    // TODO(content): Mathematics revision videoCount / hasNotes / mockTestsCount / hasImportantQuestions
+    revision: const SubjectRevisionData(
+      videoCount: 0,
+      hasNotes: false,
+      mockTestsCount: 0,
+      hasImportantQuestions: false,
+    ),
     chapters: _buildChaptersWithDemoStatus(const [
       'Arithmetic Sequences',
       'Circles',
@@ -157,6 +182,12 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'physics',
     exploreItem: _exploreItemById('physics'),
     mockTestsCount: 5,
+    revision: const SubjectRevisionData(
+      videoCount: 1,
+      hasNotes: true,
+      mockTestsCount: 11,
+      hasImportantQuestions: true,
+    ),
     chapters: const [
       SubjectChapter(
         number: 1,
@@ -208,6 +239,13 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'chemistry',
     exploreItem: _exploreItemById('chemistry'),
     mockTestsCount: 5,
+    // TODO(content): Chemistry revision videoCount / hasNotes / mockTestsCount / hasImportantQuestions
+    revision: const SubjectRevisionData(
+      videoCount: 0,
+      hasNotes: false,
+      mockTestsCount: 0,
+      hasImportantQuestions: false,
+    ),
     chapters: _buildChaptersWithDemoStatus(const [
       'Periodic Table and Electronic Configuration',
       'Gas Laws and Mole Concept',
@@ -222,6 +260,13 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'biology',
     exploreItem: _exploreItemById('biology'),
     mockTestsCount: 5,
+    // TODO(content): Biology revision videoCount / hasNotes / mockTestsCount / hasImportantQuestions
+    revision: const SubjectRevisionData(
+      videoCount: 0,
+      hasNotes: false,
+      mockTestsCount: 0,
+      hasImportantQuestions: false,
+    ),
     chapters: _buildChaptersWithDemoStatus(const [
       'Sensations and Responses',
       'Windows of Knowledge',
@@ -237,6 +282,13 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'english',
     exploreItem: _exploreItemById('english'),
     mockTestsCount: 5,
+    // TODO(content): English revision videoCount / hasNotes / mockTestsCount / hasImportantQuestions
+    revision: const SubjectRevisionData(
+      videoCount: 0,
+      hasNotes: false,
+      mockTestsCount: 0,
+      hasImportantQuestions: false,
+    ),
     chapters: _buildChaptersWithDemoStatus(const [
       'Glimpses of Green',
       'The Frames',
@@ -249,6 +301,13 @@ final List<SubjectDetailData> kSubjectDetailCatalog = [
     slug: 'malayalam',
     exploreItem: _exploreItemById('malayalam'),
     mockTestsCount: 5,
+    // TODO(content): Malayalam revision videoCount / hasNotes / mockTestsCount / hasImportantQuestions
+    revision: const SubjectRevisionData(
+      videoCount: 0,
+      hasNotes: false,
+      mockTestsCount: 0,
+      hasImportantQuestions: false,
+    ),
     chapters: _buildChaptersWithDemoStatus(const [
       'ചിത്രകാരി',
       'ഖൽബിലെ നിലാവ്',

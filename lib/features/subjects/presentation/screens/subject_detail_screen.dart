@@ -62,12 +62,22 @@ class SubjectDetailScreen extends StatefulWidget {
     this.onChapterTap,
     this.onMockTestsTap,
     this.onContinueTap,
+    this.onRevisionQuickTap,
+    this.onRevisionNotesTap,
+    this.onRevisionMockTestsTap,
+    this.onRevisionQuestionsTap,
+    this.onStartRevisionTap,
   });
 
   final SubjectDetailData subject;
   final ValueChanged<SubjectChapter>? onChapterTap;
   final VoidCallback? onMockTestsTap;
   final VoidCallback? onContinueTap;
+  final VoidCallback? onRevisionQuickTap;
+  final VoidCallback? onRevisionNotesTap;
+  final VoidCallback? onRevisionMockTestsTap;
+  final VoidCallback? onRevisionQuestionsTap;
+  final VoidCallback? onStartRevisionTap;
 
   @override
   State<SubjectDetailScreen> createState() => _SubjectDetailScreenState();
@@ -105,6 +115,10 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
     if (router != null) {
       router.push('/subjects/${widget.subject.slug}/chapters/${target.number}');
     }
+  }
+
+  void _handleStartRevision() {
+    widget.onStartRevisionTap?.call();
   }
 
   String _statusText(ChapterStatus status, AppLocalizations l10n) {
@@ -401,9 +415,105 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
                               onTap: widget.onMockTestsTap,
                             ),
                           ] else ...[
-                            // Revision tab content belongs to Figma "08 · Physics revision" (next task).
-                            const SizedBox.shrink(
-                              key: ValueKey('detail-revision-stub'),
+                            const SizedBox(height: _tabsToHeadingGap),
+                            Text(
+                              l10n.subjectDetailTabRevision,
+                              key: const ValueKey('detail-revision-heading'),
+                              style: _headingListStyle,
+                            ),
+                            const SizedBox(height: _headingToRowsGap),
+                            ChapterRowCard(
+                              key: const ValueKey('detail-revision-row-quick'),
+                              iconCircleKey: const ValueKey(
+                                'detail-revision-icon-quick',
+                              ),
+                              title: l10n.subjectDetailRevisionQuickTitle,
+                              subtitle: l10n.subjectDetailRevisionQuickSubtitle(
+                                subject.revision.videoCount,
+                                subjectTitle,
+                              ),
+                              statusLabel: l10n
+                                  .subjectDetailRevisionQuickSubtitle(
+                                    subject.revision.videoCount,
+                                    subjectTitle,
+                                  ),
+                              // Placeholder icon: export video/play-in-screen glyph from Figma.
+                              iconWidget: const Icon(
+                                Icons.smart_display_outlined,
+                                size: AppSizes.icon20,
+                                color: AppColors.textBrand,
+                              ),
+                              onTap: widget.onRevisionQuickTap,
+                            ),
+                            const SizedBox(height: _rowGap),
+                            ChapterRowCard(
+                              key: const ValueKey('detail-revision-row-notes'),
+                              iconCircleKey: const ValueKey(
+                                'detail-revision-icon-notes',
+                              ),
+                              title: l10n.subjectDetailRevisionNotesTitle,
+                              subtitle: l10n.subjectDetailRevisionNotesSubtitle(
+                                subjectTitle,
+                              ),
+                              statusLabel: l10n
+                                  .subjectDetailRevisionNotesSubtitle(
+                                    subjectTitle,
+                                  ),
+                              // Placeholder icon: export document/notes glyph from Figma.
+                              iconWidget: const Icon(
+                                Icons.description_outlined,
+                                size: AppSizes.icon20,
+                                color: AppColors.textBrand,
+                              ),
+                              onTap: widget.onRevisionNotesTap,
+                            ),
+                            const SizedBox(height: _rowGap),
+                            ChapterRowCard(
+                              key: const ValueKey('detail-revision-row-mock'),
+                              iconCircleKey: const ValueKey(
+                                'detail-revision-icon-mock',
+                              ),
+                              title: l10n.subjectDetailRevisionMockTitle,
+                              subtitle: l10n.subjectDetailRevisionMockSubtitle(
+                                subject.revision.mockTestsCount,
+                              ),
+                              statusLabel: l10n
+                                  .subjectDetailRevisionMockSubtitle(
+                                    subject.revision.mockTestsCount,
+                                  ),
+                              isMockTests: true,
+                              // Placeholder icon: export clipboard-check glyph from Figma.
+                              iconWidget: const Icon(
+                                Icons.assignment_turned_in_outlined,
+                                size: AppSizes.icon20,
+                                color: AppColors.textBrand,
+                              ),
+                              onTap: widget.onRevisionMockTestsTap,
+                            ),
+                            const SizedBox(height: _rowGap),
+                            ChapterRowCard(
+                              key: const ValueKey(
+                                'detail-revision-row-questions',
+                              ),
+                              iconCircleKey: const ValueKey(
+                                'detail-revision-icon-questions',
+                              ),
+                              title: l10n.subjectDetailRevisionQuestionsTitle,
+                              subtitle: l10n
+                                  .subjectDetailRevisionQuestionsSubtitle(
+                                    subjectTitle,
+                                  ),
+                              statusLabel: l10n
+                                  .subjectDetailRevisionQuestionsSubtitle(
+                                    subjectTitle,
+                                  ),
+                              // Placeholder icon: export question-circle glyph from Figma.
+                              iconWidget: const Icon(
+                                Icons.help_outline,
+                                size: AppSizes.icon20,
+                                color: AppColors.textBrand,
+                              ),
+                              onTap: widget.onRevisionQuestionsTap,
                             ),
                           ],
                         ],
@@ -422,11 +532,15 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
               ),
               child: AppPrimaryButton(
                 key: const ValueKey('detail-continue-button'),
-                label: l10n.subjectDetailContinueChapter,
+                label: _selectedTab == 0
+                    ? l10n.subjectDetailContinueChapter
+                    : l10n.subjectDetailStartRevision,
                 labelStyle: AppTypography.bodyStrong,
                 arrowSize: _primaryArrowSize,
                 arrowEndPadding: _primaryArrowEndPadding,
-                onPressed: _handleContinue,
+                onPressed: _selectedTab == 0
+                    ? _handleContinue
+                    : _handleStartRevision,
               ),
             ),
           ],

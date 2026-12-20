@@ -283,6 +283,30 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String subjectDetailVoicesLabel(int count) => '$count audio voices';
 
+  // Subject detail — Revision tab
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionQuickTitle => 'Quick Revision';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionQuickSubtitle(int count, String subject) =>
+      '$count complete $subject revision video';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionNotesTitle => 'Study Notes';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionNotesSubtitle(String subject) =>
+      'Complete $subject notes';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionMockTitle => 'Mock Tests';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionMockSubtitle(int count) =>
+      '$count full-subject tests';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionQuestionsTitle => 'Important Questions';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionQuestionsSubtitle(String subject) =>
+      'Exam-focused $subject questions';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStartRevision => 'Start Revision';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'
