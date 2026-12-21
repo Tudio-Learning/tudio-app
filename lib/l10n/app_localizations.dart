@@ -161,6 +161,151 @@ class AppLocalizations {
   String get navTests => isMalayalam ? 'പരീക്ഷകൾ' : 'Tests';
   String get navExplore => isMalayalam ? 'അറിയുക' : 'Explore';
   String get navProfile => isMalayalam ? 'പ്രൊഫൈൽ' : 'Profile';
+  // TODO(l10n): needs Malayalam translation
+  String get navGk => 'GK';
+  // TODO(l10n): needs Malayalam translation
+  String get navRevise => 'Revise';
+  // TODO(l10n): needs Malayalam translation
+  String get navDockSemantics => 'Primary navigation';
+
+  // Home dashboard (05 · Home)
+  // TODO(l10n): needs Malayalam translation
+  String get homeNotificationsSemantics => 'Notifications';
+  // TODO(l10n): needs Malayalam translation
+  String get homeProfileSemantics => 'Profile';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSearchHint => 'Search subjects, chapters or lessons';
+  // TODO(l10n): needs Malayalam translation
+  String get homeHeroPill => 'YOUR STUDY SPACE';
+  // TODO(l10n): needs Malayalam translation
+  String get homeHeroTitle => 'Hi, Student!';
+  // TODO(l10n): needs Malayalam translation
+  String get homeHeroSubtitle => 'Ready to learn something new today?';
+  // TODO(l10n): needs Malayalam translation
+  String get homeHeroAction => 'Daily GK challenge';
+  // TODO(l10n): needs Malayalam translation
+  String get homeDailyCaption => 'A little knowledge every day';
+  // TODO(l10n): needs Malayalam translation
+  String get homeContinueOverline => 'CONTINUE LEARNING';
+  // TODO(l10n): needs Malayalam translation
+  String get homeContinueResume => 'Resume';
+  // TODO(l10n): needs Malayalam translation
+  String get homeExploreSubjects => 'Explore subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get homeViewAll => 'View all';
+  // TODO(l10n): needs Malayalam translation
+  String get homeDefaultStudentName => 'Ananya Krishnan';
+  // TODO(l10n): needs Malayalam translation
+  String get homeDefaultClassLine => 'Class 10 · Kerala SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get homeDefaultContinueTitle => 'Magnetic Effect of Current';
+  // TODO(l10n): needs Malayalam translation
+  String get homeDefaultContinueMeta => 'Physics · Meera Teacher · Voice 1';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectMathTitle => 'Mathematics';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectMathSubtitle => 'Algebra & Geometry';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectPhysicsTitle => 'Physics';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectPhysicsSubtitle => 'Waves & Optics';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectChemTitle => 'Chemistry';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectChemSubtitle => 'Periodic Table & Mole';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectBioTitle => 'Biology';
+  // TODO(l10n): needs Malayalam translation
+  String get homeSubjectBioSubtitle => 'Genetics & Cells';
+  // TODO(l10n): needs Malayalam translation
+  String get homeLoadError => 'Unable to load home summary.';
+
+  // Subjects screen (06 · Subjects)
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsAppBarTitle => 'Subject library';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsBackSemantics => 'Back';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsClassBadge => 'CLASS 10';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsOverline => 'KERALA STATE SYLLABUS';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsHeading => 'Explore subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSubtitle => 'Choose a subject to keep learning.';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSearchHint => 'Filter subjects...';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsSearchSemantics => 'Filter subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsEnglishTitle => 'English';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsEnglishSubtitle => 'Prose, Poetry & Grammar';
+  String get subjectsMalayalamTitle => 'മലയാളം';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectsMalayalamSubtitle => 'Malayalam Literature';
+
+  // Subject detail screen (07 · Physics chapters template)
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailBackTitle => 'Subjects';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailClassBadge => 'CLASS 10 · SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailHeroPill => 'SUBJECT OVERVIEW';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailSyllabusName => 'Kerala SCERT';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailOverallProgress => 'Overall progress';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailTabChapters => 'Chapters';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailTabRevision => 'Revision';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusCompleted => 'Completed';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusInProgress => 'In progress';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStatusNotStarted => 'Not started';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailPillDone => 'Done';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailPillResume => 'Resume';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailMockTestsTitle => 'Chapter mock tests';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailContinueChapter => 'Continue chapter';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailChaptersSubline(int count) =>
+      '$count chapters · $subjectDetailSyllabusName';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailMockTestsSubtitle(int count) =>
+      '$count SCERT practice tests available';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailVoicesLabel(int count) => '$count audio voices';
+
+  // Subject detail — Revision tab
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionQuickTitle => 'Quick Revision';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionQuickSubtitle(int count, String subject) =>
+      '$count complete $subject revision video';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionNotesTitle => 'Study Notes';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionNotesSubtitle(String subject) =>
+      'Complete $subject notes';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionMockTitle => 'Mock Tests';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionMockSubtitle(int count) =>
+      '$count full-subject tests';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailRevisionQuestionsTitle => 'Important Questions';
+  // TODO(l10n): needs Malayalam translation
+  String subjectDetailRevisionQuestionsSubtitle(String subject) =>
+      'Exam-focused $subject questions';
+  // TODO(l10n): needs Malayalam translation
+  String get subjectDetailStartRevision => 'Start Revision';
 
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam

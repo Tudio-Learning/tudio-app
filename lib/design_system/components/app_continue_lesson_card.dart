@@ -20,6 +20,10 @@ class AppContinueLessonCard extends StatelessWidget {
     required this.metaLabel,
     required this.actionLabel,
     required this.onPressed,
+    this.padding = const EdgeInsets.all(AppSpacing.s16),
+    this.playCircleSize = AppSizes.control40,
+    this.actionMinHeight = AppSizes.control44,
+    this.actionHorizontalPadding = AppSpacing.s16,
     this.semanticsLabel,
   });
 
@@ -28,12 +32,16 @@ class AppContinueLessonCard extends StatelessWidget {
   final String metaLabel;
   final String actionLabel;
   final VoidCallback? onPressed;
+  final EdgeInsetsGeometry padding;
+  final double playCircleSize;
+  final double actionMinHeight;
+  final double actionHorizontalPadding;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.s16),
+      padding: padding,
       decoration: BoxDecoration(
         color: AppColors.surfaceCard,
         borderRadius: _cardRadius,
@@ -42,15 +50,15 @@ class AppContinueLessonCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: AppSizes.control40,
-            height: AppSizes.control40,
+            width: playCircleSize,
+            height: playCircleSize,
             decoration: const BoxDecoration(
               color: AppColors.actionAccent,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.play_arrow,
-              size: AppSizes.icon20,
+              size: playCircleSize * 0.55,
               color: AppColors.textOnAction,
             ),
           ),
@@ -86,14 +94,14 @@ class AppContinueLessonCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onPressed,
               style: ElevatedButton.styleFrom(
-                minimumSize: const Size(AppSizes.control44, AppSizes.control44),
+                minimumSize: Size(AppSizes.control44, actionMinHeight),
                 backgroundColor: AppColors.actionAccent,
                 foregroundColor: AppColors.textOnAction,
                 elevation: 0,
                 shadowColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s16,
-                  vertical: AppSpacing.s8,
+                padding: EdgeInsets.symmetric(
+                  horizontal: actionHorizontalPadding,
+                  vertical: AppSpacing.s6,
                 ),
                 shape: const RoundedRectangleBorder(borderRadius: _pillRadius),
               ),

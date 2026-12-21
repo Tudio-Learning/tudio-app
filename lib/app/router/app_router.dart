@@ -18,6 +18,10 @@ import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
+import '../../features/subjects/data/subject_catalog.dart';
+import '../../features/subjects/presentation/screens/chapter_detail_screen.dart';
+import '../../features/subjects/presentation/screens/subject_detail_screen.dart';
+import '../../features/subjects/presentation/screens/subjects_screen.dart';
 import '../config/app_config.dart';
 import '../config/feature_flags.dart';
 import 'app_shell.dart';
@@ -66,7 +70,7 @@ Widget _buildGuardedPlaceholder(
     case RoutePaths.home:
       return const HomeDashboardScreen();
     case RoutePaths.learn:
-      return const SubjectListScreen(title: 'Learn Landing');
+      return const SubjectsScreen();
     case RoutePaths.subjectList:
       return const SubjectListScreen();
     case RoutePaths.chapterList:
@@ -158,6 +162,41 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       ...standaloneRoutes,
+      GoRoute(
+        path: '/subjects/:subjectId',
+        redirect: (context, state) {
+          final slug = state.pathParameters['subjectId'];
+          return findSubjectBySlug(slug) == null ? RoutePaths.learn : null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          return SubjectDetailScreen(subject: subject);
+        },
+      ),
+      GoRoute(
+        path: '/subjects/:subjectId/chapters/:chapterNumber',
+        redirect: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId']);
+          if (subject == null) return RoutePaths.learn;
+          final number = int.tryParse(
+            state.pathParameters['chapterNumber'] ?? '',
+          );
+          if (findChapterByNumber(subject, number) == null) {
+            return '/subjects/${subject.slug}';
+          }
+          return null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final number = int.parse(state.pathParameters['chapterNumber']!);
+          final chapter = findChapterByNumber(subject, number)!;
+          return ChapterDetailScreen(
+            subjectSlug: subject.slug,
+            title: chapter.title,
+            isMalayalamScript: subject.isMalayalamScript,
+          );
+        },
+      ),
     ],
   );
   ref.onDispose(router.dispose);

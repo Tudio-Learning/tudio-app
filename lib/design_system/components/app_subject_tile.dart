@@ -21,6 +21,10 @@ class AppSubjectTile extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     required this.onTap,
+    this.minHeight = AppSizes.control62,
+    this.padding = const EdgeInsets.all(AppSpacing.s16),
+    this.chipSize = AppSizes.control36,
+    this.compact = false,
     this.semanticsLabel,
   });
 
@@ -29,10 +33,25 @@ class AppSubjectTile extends StatelessWidget {
   final String subtitle;
   final Widget icon;
   final VoidCallback? onTap;
+  final double minHeight;
+  final EdgeInsetsGeometry padding;
+  final double chipSize;
+  final bool compact;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final iconChip = Container(
+      width: chipSize,
+      height: chipSize,
+      padding: const EdgeInsets.all(AppSpacing.s6),
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceCard,
+        borderRadius: _chipRadius,
+      ),
+      child: Center(child: icon),
+    );
+
     return Semantics(
       button: true,
       enabled: onTap != null,
@@ -44,47 +63,68 @@ class AppSubjectTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: _tileRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.control62),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.s16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: compact
+                ? Stack(
                     children: [
-                      Text(title, style: AppTypography.headingCard),
-                      const SizedBox(height: AppSpacing.s4),
-                      Text(
-                        subtitle,
-                        style: AppTypography.labelMetadata.copyWith(
-                          color: AppColors.textSecondary,
+                      Padding(
+                        padding: padding,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(title, style: AppTypography.bodyStrong),
+                            const SizedBox(height: AppSpacing.s4),
+                            Padding(
+                              padding: EdgeInsets.only(right: chipSize + 2),
+                              child: Text(
+                                subtitle,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.labelMetadata.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
+                      Positioned(
+                        right: AppSpacing.s6,
+                        bottom: AppSpacing.s8,
+                        child: iconChip,
+                      ),
                     ],
-                  ),
-                  const SizedBox(height: AppSpacing.s16),
-                  Align(
-                    alignment: Alignment.bottomRight,
-                    child: Container(
-                      constraints: const BoxConstraints(
-                        minWidth: AppSizes.control36,
-                        minHeight: AppSizes.control36,
-                      ),
-                      padding: const EdgeInsets.all(AppSpacing.s6),
-                      decoration: const BoxDecoration(
-                        color: AppColors.surfaceCard,
-                        borderRadius: _chipRadius,
-                      ),
-                      child: icon,
+                  )
+                : Padding(
+                    padding: padding,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(title, style: AppTypography.headingCard),
+                            const SizedBox(height: AppSpacing.s4),
+                            Text(
+                              subtitle,
+                              style: AppTypography.labelMetadata.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.s16),
+                        Align(
+                          alignment: Alignment.bottomRight,
+                          child: iconChip,
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ),
           ),
         ),
       ),
