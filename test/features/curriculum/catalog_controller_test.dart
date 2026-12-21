@@ -37,10 +37,7 @@ void main() {
   test('loads variable teacher voices (< 5) per chapter language', () async {
     final repo = _MockCurriculumRepository();
     when(
-      () => repo.fetchTeacherVoices(
-        chapterId: 'ch-1',
-        contentLanguage: 'ml',
-      ),
+      () => repo.fetchTeacherVoices(chapterId: 'ch-1', contentLanguage: 'ml'),
     ).thenAnswer(
       (_) async => const ApiSuccess([
         TeacherVoice(
@@ -64,10 +61,7 @@ void main() {
       ]),
     );
     when(
-      () => repo.fetchTeacherVoices(
-        chapterId: 'ch-1',
-        contentLanguage: 'en',
-      ),
+      () => repo.fetchTeacherVoices(chapterId: 'ch-1', contentLanguage: 'en'),
     ).thenAnswer(
       (_) async => const ApiSuccess([
         TeacherVoice(

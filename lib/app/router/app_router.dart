@@ -7,6 +7,9 @@ import '../../features/assessments/presentation/screens/test_attempt_screen.dart
 import '../../features/assessments/presentation/screens/test_result_screen.dart';
 import '../../features/audio_lessons/presentation/screens/audio_player_screen.dart';
 import '../../features/audio_lessons/presentation/screens/choose_voice_screen.dart';
+import '../../features/audio_player/data/chapter_audio_catalog.dart';
+import '../../features/audio_player/domain/entities/chapter_audio.dart';
+import '../../features/audio_player/presentation/screens/audio_player_screen.dart';
 import '../../features/authentication/presentation/screens/otp_verification_screen.dart';
 import '../../features/authentication/presentation/screens/phone_login_screen.dart';
 import '../../features/authentication/presentation/screens/splash_screen.dart';
@@ -176,6 +179,70 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: '/subjects/:subjectId/chapters/:chapterNumber/play',
+        redirect: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId']);
+          if (subject == null) return RoutePaths.learn;
+          final number = int.tryParse(
+            state.pathParameters['chapterNumber'] ?? '',
+          );
+          if (findChapterByNumber(subject, number) == null) {
+            return '/subjects/${subject.slug}';
+          }
+          return null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final number = int.parse(state.pathParameters['chapterNumber']!);
+          final chapter = findChapterByNumber(subject, number)!;
+          final subjectName = subject.slug == 'malayalam'
+              ? 'മലയാളം'
+              : '${subject.slug[0].toUpperCase()}${subject.slug.substring(1)}';
+          final query = state.uri.queryParameters;
+          final base = findChapterAudio(subject.slug, number);
+          final teacherName =
+              query['teacher'] ?? base?.teacherName ?? 'Meera Teacher';
+          final voiceNumber =
+              int.tryParse(query['voice'] ?? '') ?? base?.voiceNumber ?? 1;
+          final language = query['lang'] ?? base?.language ?? 'Malayalam';
+          final durationSeconds =
+              int.tryParse(query['duration'] ?? '') ??
+              base?.durationSeconds ??
+              765;
+          final coverAsset =
+              base?.coverAsset ??
+              switch (subject.slug) {
+                'physics' => 'assets/images/chapters/physics_ch2_cover.png',
+                'mathematics' =>
+                  'assets/images/chapters/default_mathematics.png',
+                'chemistry' => 'assets/images/chapters/default_chemistry.png',
+                'biology' => 'assets/images/chapters/default_biology.png',
+                'english' => 'assets/images/chapters/default_english.png',
+                'malayalam' => 'assets/images/chapters/default_malayalam.png',
+                _ => null,
+              };
+          final audio = ChapterAudio(
+            subjectId: subject.slug,
+            chapterNumber: chapter.number,
+            title: chapter.title,
+            language: language,
+            classLabel: base?.classLabel ?? 'CLASS 10',
+            teacherName: teacherName,
+            voiceNumber: voiceNumber,
+            durationSeconds: durationSeconds,
+            coverAsset: coverAsset,
+            audioSource: base?.audioSource,
+            waveform: base?.waveform,
+            isMalayalamTitle: subject.isMalayalamScript,
+          );
+          return AudioPlayerChapterScreen(
+            audio: audio,
+            subjectName: subjectName,
+            subjectIconAsset: subject.iconAsset,
+          );
+        },
+      ),
+      GoRoute(
         path: '/subjects/:subjectId/chapters/:chapterNumber',
         redirect: (context, state) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId']);
@@ -195,10 +262,53 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final subjectTitle = subject.slug == 'malayalam'
               ? 'മലയാളം'
               : '${subject.slug[0].toUpperCase()}${subject.slug.substring(1)}';
+          void openPlayer(
+            String displayName,
+            String shortName,
+            int durationSeconds,
+            String languageCode,
+          ) {
+            final langLabel = languageCode == 'en' ? 'English' : 'Malayalam';
+            final voiceNumber =
+                const [
+                  'Meera',
+                  'Arun',
+                  'Lakshmi',
+                  'Raghavan',
+                  'Divya',
+                ].indexOf(shortName) +
+                1;
+            final uri = Uri(
+              path: '/subjects/${subject.slug}/chapters/${chapter.number}/play',
+              queryParameters: {
+                'teacher': displayName,
+                'voice': '${voiceNumber > 0 ? voiceNumber : 1}',
+                'lang': langLabel,
+                'duration': '$durationSeconds',
+              },
+            );
+            context.push(uri.toString());
+          }
+
           return ChooseVoiceScreen(
             subjectTitle: subjectTitle,
             chapterNumber: chapter.number,
             chapterTitle: chapter.title,
+            onPreview: (voice) {
+              final langCode = voice.languageCode == 'en' ? 'en' : 'ml';
+              openPlayer(
+                voice.displayName,
+                voice.shortName,
+                voice.durationSeconds,
+                langCode,
+              );
+            },
+            onContinue: (voice, languageCode) => openPlayer(
+              voice.displayName,
+              voice.shortName,
+              voice.durationSeconds,
+              languageCode,
+            ),
           );
         },
       ),

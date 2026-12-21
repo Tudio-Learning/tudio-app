@@ -272,7 +272,9 @@ class ChooseVoiceScreen extends ConsumerWidget {
                             style: _subtitleStyle,
                           ),
                           const SizedBox(height: _chipsTopGap),
-                          Row(
+                          Wrap(
+                            spacing: _chipsGap,
+                            runSpacing: AppSpacing.s8,
                             children: [
                               AppLanguageChip(
                                 chipKey: const ValueKey('voice-chip-ml'),
@@ -282,7 +284,6 @@ class ChooseVoiceScreen extends ConsumerWidget {
                                 labelStyle: AppTypography.labelDefault,
                                 onTap: () => notifier.setLanguage('ml'),
                               ),
-                              const SizedBox(width: _chipsGap),
                               AppLanguageChip(
                                 chipKey: const ValueKey('voice-chip-en'),
                                 label: l10n.chooseVoiceLanguageEnglish,
