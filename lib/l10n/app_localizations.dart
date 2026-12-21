@@ -307,6 +307,42 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get subjectDetailStartRevision => 'Start Revision';
 
+  // Choose a voice screen (08 · Choose a voice)
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceChapterBadge(int number) => 'CHAPTER $number';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceHeading => 'Choose your\nlearning voice';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceSubtitle =>
+      'Select a teacher and language for this chapter.';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceLanguageMalayalam => 'Malayalam';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceLanguageEnglish => 'English';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoicePlay => 'Play';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoicePlaySemantics(String teacherName) =>
+      'Preview $teacherName voice';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceSelectedSemantics(String teacherName, String meta) =>
+      'Selected voice: $teacherName, $meta';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceMeta(String duration, String style) => '$duration · $style';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceContinueWith(String shortName) =>
+      'Continue with $shortName';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleClearAndCalm => 'Clear & calm';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleStoryLed => 'Story-led';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleExamFocus => 'Exam focus';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleDeepConcepts => 'Deep concepts';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleQuickRecap => 'Quick recap';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

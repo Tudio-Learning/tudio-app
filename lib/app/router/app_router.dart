@@ -6,6 +6,7 @@ import '../../design_system/components/placeholder_screen.dart';
 import '../../features/assessments/presentation/screens/test_attempt_screen.dart';
 import '../../features/assessments/presentation/screens/test_result_screen.dart';
 import '../../features/audio_lessons/presentation/screens/audio_player_screen.dart';
+import '../../features/audio_lessons/presentation/screens/choose_voice_screen.dart';
 import '../../features/authentication/presentation/screens/otp_verification_screen.dart';
 import '../../features/authentication/presentation/screens/phone_login_screen.dart';
 import '../../features/authentication/presentation/screens/splash_screen.dart';
@@ -19,7 +20,6 @@ import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
 import '../../features/subjects/data/subject_catalog.dart';
-import '../../features/subjects/presentation/screens/chapter_detail_screen.dart';
 import '../../features/subjects/presentation/screens/subject_detail_screen.dart';
 import '../../features/subjects/presentation/screens/subjects_screen.dart';
 import '../config/app_config.dart';
@@ -75,6 +75,8 @@ Widget _buildGuardedPlaceholder(
       return const SubjectListScreen();
     case RoutePaths.chapterList:
       return const ChapterListScreen();
+    case RoutePaths.teacherVoiceSelection:
+      return const ChooseVoiceScreen();
     case RoutePaths.audioPlayer:
       return const AudioPlayerScreen();
     case RoutePaths.notesViewer:
@@ -190,10 +192,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
           final number = int.parse(state.pathParameters['chapterNumber']!);
           final chapter = findChapterByNumber(subject, number)!;
-          return ChapterDetailScreen(
-            subjectSlug: subject.slug,
-            title: chapter.title,
-            isMalayalamScript: subject.isMalayalamScript,
+          final subjectTitle = subject.slug == 'malayalam'
+              ? 'മലയാളം'
+              : '${subject.slug[0].toUpperCase()}${subject.slug.substring(1)}';
+          return ChooseVoiceScreen(
+            subjectTitle: subjectTitle,
+            chapterNumber: chapter.number,
+            chapterTitle: chapter.title,
           );
         },
       ),
