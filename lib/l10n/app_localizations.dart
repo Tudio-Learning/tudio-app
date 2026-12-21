@@ -343,6 +343,37 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get chooseVoiceStyleQuickRecap => 'Quick recap';
 
+  // Audio player screen (10 · Audio player)
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNowPlaying => 'Now playing';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerSubjectPill(String subject, String classLabel) =>
+      '${subject.toUpperCase()} · ${classLabel.toUpperCase()}';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerTeacherLine(String teacherName, int voiceNumber) =>
+      '$teacherName · Voice $voiceNumber';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNotesTitle => 'Chapter notes';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNotesSubtitle => 'Read or download for offline study';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerMockTest => 'Mock Test';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPlay => 'Play';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPause => 'Pause';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPrevious => 'Previous';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNext => 'Next';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerDownload => 'Download';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerSpeedSemantics(String label) => 'Playback speed $label';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerWaveformSemantics(String current, String total) =>
+      '$current of $total';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'
