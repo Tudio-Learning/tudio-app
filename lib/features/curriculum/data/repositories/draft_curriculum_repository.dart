@@ -111,26 +111,54 @@ class DraftCurriculumRepository implements CurriculumRepository {
     required String chapterId,
     required String contentLanguage,
   }) async {
-    // Variable count (< 5) to verify UI never assumes exactly 5 voices.
-    if (contentLanguage == 'ml') {
-      return const ApiSuccess([
-        TeacherVoice(
-          id: 'voice-ml-1',
-          displayName: 'Meera Teacher (ML)',
-          languageCode: 'ml',
-        ),
-        TeacherVoice(
-          id: 'voice-ml-2',
-          displayName: 'Arun Sir (ML)',
-          languageCode: 'ml',
-        ),
-      ]);
-    }
-    return const ApiSuccess([
+    // Fixture assumption: both `ml` and `en` seed the same five canonical voices
+    // from Figma "08 · Choose a voice" (154:1429).
+    final lang = contentLanguage == 'en' ? 'en' : 'ml';
+    return ApiSuccess([
       TeacherVoice(
-        id: 'voice-en-1',
-        displayName: 'Lakshmi Teacher (EN)',
-        languageCode: 'en',
+        id: 'voice-$lang-meera',
+        displayName: 'Meera Teacher',
+        shortName: 'Meera',
+        languageCode: lang,
+        durationSeconds: 765,
+        style: TeacherVoiceStyle.clearAndCalm,
+        tone: TeacherVoiceTone.lime,
+      ),
+      TeacherVoice(
+        id: 'voice-$lang-arun',
+        displayName: 'Arun Sir',
+        shortName: 'Arun',
+        languageCode: lang,
+        durationSeconds: 690,
+        style: TeacherVoiceStyle.storyLed,
+        tone: TeacherVoiceTone.peach,
+      ),
+      TeacherVoice(
+        id: 'voice-$lang-lakshmi',
+        displayName: 'Lakshmi Ma’am',
+        shortName: 'Lakshmi',
+        languageCode: lang,
+        durationSeconds: 800,
+        style: TeacherVoiceStyle.examFocus,
+        tone: TeacherVoiceTone.violet,
+      ),
+      TeacherVoice(
+        id: 'voice-$lang-raghavan',
+        displayName: 'Prof. Raghavan',
+        shortName: 'Raghavan',
+        languageCode: lang,
+        durationSeconds: 735,
+        style: TeacherVoiceStyle.deepConcepts,
+        tone: TeacherVoiceTone.green,
+      ),
+      TeacherVoice(
+        id: 'voice-$lang-divya',
+        displayName: 'Divya Miss',
+        shortName: 'Divya',
+        languageCode: lang,
+        durationSeconds: 580,
+        style: TeacherVoiceStyle.quickRecap,
+        tone: TeacherVoiceTone.blue,
       ),
     ]);
   }
