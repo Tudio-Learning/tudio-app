@@ -241,7 +241,10 @@ void main() {
           Tristate.isFalse,
         );
         expect(revisionTabSemantics.flagsCollection.isButton, isTrue);
-        expect(revisionTabSemantics.flagsCollection.isSelected, Tristate.isTrue);
+        expect(
+          revisionTabSemantics.flagsCollection.isSelected,
+          Tristate.isTrue,
+        );
 
         expect(find.text('1 complete Physics revision video'), findsOneWidget);
         expect(find.text('Complete Physics notes'), findsOneWidget);
@@ -268,9 +271,15 @@ void main() {
           'Quick Revision, 1 complete Physics revision video',
         );
 
-        await tester.tap(find.byKey(const ValueKey('detail-revision-row-quick')));
-        await tester.tap(find.byKey(const ValueKey('detail-revision-row-notes')));
-        await tester.tap(find.byKey(const ValueKey('detail-revision-row-mock')));
+        await tester.tap(
+          find.byKey(const ValueKey('detail-revision-row-quick')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('detail-revision-row-notes')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('detail-revision-row-mock')),
+        );
         await tester.ensureVisible(
           find.byKey(const ValueKey('detail-revision-row-questions')),
         );

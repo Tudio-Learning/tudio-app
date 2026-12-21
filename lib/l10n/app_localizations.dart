@@ -307,6 +307,96 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get subjectDetailStartRevision => 'Start Revision';
 
+  // Choose a voice screen (08 · Choose a voice)
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceChapterBadge(int number) => 'CHAPTER $number';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceHeading => 'Choose your\nlearning voice';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceSubtitle =>
+      'Select a teacher and language for this chapter.';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceLanguageMalayalam => 'Malayalam';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceLanguageEnglish => 'English';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoicePlay => 'Play';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoicePlaySemantics(String teacherName) =>
+      'Preview $teacherName voice';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceSelectedSemantics(String teacherName, String meta) =>
+      'Selected voice: $teacherName, $meta';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceMeta(String duration, String style) => '$duration · $style';
+  // TODO(l10n): needs Malayalam translation
+  String chooseVoiceContinueWith(String shortName) =>
+      'Continue with $shortName';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleClearAndCalm => 'Clear & calm';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleStoryLed => 'Story-led';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleExamFocus => 'Exam focus';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleDeepConcepts => 'Deep concepts';
+  // TODO(l10n): needs Malayalam translation
+  String get chooseVoiceStyleQuickRecap => 'Quick recap';
+
+  // Audio player screen (10 · Audio player)
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNowPlaying => 'Now playing';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerSubjectPill(String subject, String classLabel) =>
+      '${subject.toUpperCase()} · ${classLabel.toUpperCase()}';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerTeacherLine(String teacherName, int voiceNumber) =>
+      '$teacherName · Voice $voiceNumber';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNotesTitle => 'Chapter notes';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNotesSubtitle => 'Read or download for offline study';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerMockTest => 'Mock Test';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPlay => 'Play';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPause => 'Pause';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerPrevious => 'Previous';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerNext => 'Next';
+  // TODO(l10n): needs Malayalam translation
+  String get audioPlayerDownload => 'Download';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerSpeedSemantics(String label) => 'Playback speed $label';
+  // TODO(l10n): needs Malayalam translation
+  String audioPlayerWaveformSemantics(String current, String total) =>
+      '$current of $total';
+
+  // Notifications screen (17 · Notifications)
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsBarTitle => 'My updates';
+  // TODO(l10n): needs Malayalam translation
+  String notificationsNewBadge(int count) => '$count NEW';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsHeading => 'Notifications';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSubtitle => 'Lesson, practice and app updates.';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSectionToday => 'Today';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSectionEarlier => 'Earlier';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsMarkAllRead => 'Mark all as read';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsUnreadLabel => 'Unread';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsEmptyTitle => 'No updates yet';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsEmptyBody =>
+      'Lesson, practice and app updates will appear here.';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

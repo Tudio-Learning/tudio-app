@@ -18,6 +18,7 @@ class AppContextBadge extends StatelessWidget {
     this.labelStyle,
     this.horizontalPadding = AppSpacing.s12,
     this.verticalPadding = AppSpacing.s4,
+    this.onDark = false,
     this.semanticsLabel,
   });
 
@@ -26,15 +27,20 @@ class AppContextBadge extends StatelessWidget {
   final TextStyle? labelStyle;
   final double horizontalPadding;
   final double verticalPadding;
+
+  /// When true, renders a white pill with navy ink for dark hero headers.
+  final bool onDark;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final isSuccess = tone == AppContextBadgeTone.success;
-    final backgroundColor = isSuccess
-        ? AppColors.successSurface
-        : AppColors.actionSubtle;
-    final textColor = isSuccess ? AppColors.successInk : AppColors.textBrand;
+    final backgroundColor = onDark
+        ? AppColors.surfaceCard
+        : (isSuccess ? AppColors.successSurface : AppColors.actionSubtle);
+    final textColor = onDark
+        ? AppColors.textBrand
+        : (isSuccess ? AppColors.successInk : AppColors.textBrand);
 
     return Semantics(
       label: semanticsLabel ?? label,

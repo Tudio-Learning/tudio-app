@@ -25,6 +25,19 @@ class AppNotificationRow extends StatelessWidget {
     required this.unreadLabel,
     required this.onTap,
     this.semanticsLabel,
+    this.cardKey,
+    this.chipKey,
+    this.dotKey,
+    this.borderRadius,
+    this.unreadBorderColor,
+    this.chipColorOverride,
+    this.chipSize = AppSizes.control40,
+    this.centerIconVertically = false,
+    this.padding = const EdgeInsets.all(AppSpacing.s16),
+    this.minHeight = AppSizes.control62,
+    this.titleStyle,
+    this.metaStyle,
+    this.subtitleStyle,
   });
 
   final Widget icon;
@@ -36,48 +49,84 @@ class AppNotificationRow extends StatelessWidget {
   final String unreadLabel;
   final VoidCallback? onTap;
   final String? semanticsLabel;
+  final Key? cardKey;
+  final Key? chipKey;
+  final Key? dotKey;
+  final BorderRadius? borderRadius;
+  final Color? unreadBorderColor;
+  final Color? chipColorOverride;
+  final double chipSize;
+  final bool centerIconVertically;
+  final EdgeInsetsGeometry padding;
+  final double minHeight;
+  final TextStyle? titleStyle;
+  final TextStyle? metaStyle;
+  final TextStyle? subtitleStyle;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedRadius = borderRadius ?? _rowRadius;
     final backgroundColor = isUnread
         ? AppColors.actionSubtle
         : AppColors.surfaceCard;
-    final chipColor = isUnread ? AppColors.surfaceCard : AppColors.actionSubtle;
+    final chipColor =
+        chipColorOverride ??
+        (isUnread ? AppColors.surfaceCard : AppColors.actionSubtle);
+    final resolvedBorder = isUnread
+        ? (unreadBorderColor != null
+              ? Border.all(color: unreadBorderColor!)
+              : null)
+        : Border.all(color: AppColors.borderDefault);
+    final resolvedMetaStyle =
+        metaStyle ??
+        AppTypography.labelMetadata.copyWith(color: AppColors.textSecondary);
+    final resolvedTitleStyle = titleStyle ?? AppTypography.bodyStrong;
+    final resolvedSubtitleStyle =
+        subtitleStyle ??
+        AppTypography.bodySmall.copyWith(color: AppColors.textSecondary);
     final effectiveLabel =
-        semanticsLabel ?? (isUnread ? '$unreadLabel, $title' : title);
+        semanticsLabel ??
+        (isUnread
+            ? '$categoryLabel, $title, $subtitle, $timeLabel, $unreadLabel'
+            : '$categoryLabel, $title, $subtitle, $timeLabel');
 
     return Semantics(
       button: true,
       enabled: onTap != null,
+      excludeSemantics: true,
       label: effectiveLabel,
       child: Material(
+        key: cardKey,
         color: backgroundColor,
-        borderRadius: _rowRadius,
+        borderRadius: resolvedRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: _rowRadius,
+          borderRadius: resolvedRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.control62),
+            constraints: BoxConstraints(minHeight: minHeight),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: _rowRadius,
-                border: isUnread
-                    ? null
-                    : Border.all(color: AppColors.borderDefault),
+                borderRadius: resolvedRadius,
+                border: resolvedBorder,
               ),
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.s16),
+                padding: padding,
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: centerIconVertically
+                      ? CrossAxisAlignment.center
+                      : CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: AppSizes.control40,
-                      height: AppSizes.control40,
-                      decoration: BoxDecoration(
-                        color: chipColor,
-                        shape: BoxShape.circle,
+                    ExcludeSemantics(
+                      child: Container(
+                        key: chipKey,
+                        width: chipSize,
+                        height: chipSize,
+                        decoration: BoxDecoration(
+                          color: chipColor,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(child: icon),
                       ),
-                      child: Center(child: icon),
                     ),
                     const SizedBox(width: AppSpacing.s12),
                     Expanded(
@@ -90,40 +139,33 @@ class AppNotificationRow extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   categoryLabel,
-                                  style: AppTypography.labelMetadata.copyWith(
-                                    color: AppColors.textSecondary,
-                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: resolvedMetaStyle,
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.s8),
-                              Text(
-                                timeLabel,
-                                style: AppTypography.labelMetadata.copyWith(
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
+                              Text(timeLabel, style: resolvedMetaStyle),
                               if (isUnread) ...[
                                 const SizedBox(width: AppSpacing.s6),
-                                Container(
-                                  width: _unreadDotSize,
-                                  height: _unreadDotSize,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.actionAccent,
-                                    shape: BoxShape.circle,
+                                ExcludeSemantics(
+                                  child: Container(
+                                    key: dotKey,
+                                    width: _unreadDotSize,
+                                    height: _unreadDotSize,
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.actionAccent,
+                                      shape: BoxShape.circle,
+                                    ),
                                   ),
                                 ),
                               ],
                             ],
                           ),
                           const SizedBox(height: AppSpacing.s4),
-                          Text(title, style: AppTypography.bodyStrong),
+                          Text(title, style: resolvedTitleStyle),
                           const SizedBox(height: AppSpacing.s2),
-                          Text(
-                            subtitle,
-                            style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
+                          Text(subtitle, style: resolvedSubtitleStyle),
                         ],
                       ),
                     ),

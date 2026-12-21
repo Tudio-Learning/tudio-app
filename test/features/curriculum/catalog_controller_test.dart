@@ -35,7 +35,50 @@ void main() {
   );
 
   test('loads variable teacher voices (< 5) per chapter language', () async {
-    final container = ProviderContainer();
+    final repo = _MockCurriculumRepository();
+    when(
+      () => repo.fetchTeacherVoices(chapterId: 'ch-1', contentLanguage: 'ml'),
+    ).thenAnswer(
+      (_) async => const ApiSuccess([
+        TeacherVoice(
+          id: 'voice-ml-1',
+          displayName: 'Meera Teacher (ML)',
+          shortName: 'Meera',
+          languageCode: 'ml',
+          durationSeconds: 765,
+          style: TeacherVoiceStyle.clearAndCalm,
+          tone: TeacherVoiceTone.lime,
+        ),
+        TeacherVoice(
+          id: 'voice-ml-2',
+          displayName: 'Arun Sir (ML)',
+          shortName: 'Arun',
+          languageCode: 'ml',
+          durationSeconds: 690,
+          style: TeacherVoiceStyle.storyLed,
+          tone: TeacherVoiceTone.peach,
+        ),
+      ]),
+    );
+    when(
+      () => repo.fetchTeacherVoices(chapterId: 'ch-1', contentLanguage: 'en'),
+    ).thenAnswer(
+      (_) async => const ApiSuccess([
+        TeacherVoice(
+          id: 'voice-en-1',
+          displayName: 'Lakshmi Teacher (EN)',
+          shortName: 'Lakshmi',
+          languageCode: 'en',
+          durationSeconds: 800,
+          style: TeacherVoiceStyle.examFocus,
+          tone: TeacherVoiceTone.violet,
+        ),
+      ]),
+    );
+
+    final container = ProviderContainer(
+      overrides: [curriculumRepositoryProvider.overrideWithValue(repo)],
+    );
     addTearDown(container.dispose);
 
     final notifier = container.read(catalogControllerProvider.notifier);

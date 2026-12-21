@@ -15,7 +15,8 @@ const double _leftInsetBorderCompensated = 12; // aligns iconCircle at x=32
 const double _rightInsetPillCompensated = 12; // aligns pills at L280
 const double _rightInsetChevronCompensated = 17; // centers 20px box at x=346
 const double _iconToTextGap = 9; // 12 + 40 + 9 = 61 card-relative (x=81)
-const double _textToPillGap = 1; // gives 198px title width for row 2 ("Magnetic Effect of Current")
+const double _textToPillGap =
+    1; // gives 198px title width for row 2 ("Magnetic Effect of Current")
 const double _textToChevronGap = 8; // ends at x=332 (chevron left 340 - 8)
 const double _verticalPadding = 10;
 const double _titleSubtitleGap = 8;

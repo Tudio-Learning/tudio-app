@@ -131,7 +131,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                 subtitle: l10n.homeDefaultClassLine,
                 bellSemanticsLabel: l10n.homeNotificationsSemantics,
                 avatarSemanticsLabel: l10n.homeProfileSemantics,
-                onBellTap: () => context.go(RoutePaths.notifications),
+                onBellTap: () => context.push(RoutePaths.notifications),
                 onAvatarTap: () => context.go(RoutePaths.profile),
               ),
               const SizedBox(height: AppSpacing.s12),

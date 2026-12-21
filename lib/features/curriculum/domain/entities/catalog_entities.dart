@@ -40,17 +40,47 @@ class CatalogChapter {
   final bool isPublished;
 }
 
+/// Stable avatar tint tone per teacher voice.
+enum TeacherVoiceTone { lime, peach, violet, green, blue }
+
+/// Teaching style identifier mapped to localized labels in presentation.
+enum TeacherVoiceStyle {
+  clearAndCalm,
+  storyLed,
+  examFocus,
+  deepConcepts,
+  quickRecap,
+}
+
+/// Formats a voice duration in seconds as `mm:ss`.
+String formatVoiceDuration(int durationSeconds) {
+  final safeSeconds = durationSeconds < 0 ? 0 : durationSeconds;
+  final minutes = safeSeconds ~/ 60;
+  final seconds = safeSeconds % 60;
+  return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+}
+
 @immutable
 class TeacherVoice {
   const TeacherVoice({
     required this.id,
     required this.displayName,
     required this.languageCode,
+    required this.shortName,
+    required this.durationSeconds,
+    required this.style,
+    required this.tone,
     this.isAvailable = true,
   });
 
   final String id;
   final String displayName;
   final String languageCode;
+
+  /// Explicit short label used in `"Continue with {shortName}"` (never split displayName).
+  final String shortName;
+  final int durationSeconds;
+  final TeacherVoiceStyle style;
+  final TeacherVoiceTone tone;
   final bool isAvailable;
 }

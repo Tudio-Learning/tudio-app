@@ -15,12 +15,20 @@ class AppLanguageChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.chipKey,
+    this.minWidth,
+    this.horizontalPadding = AppSpacing.s16,
+    this.labelStyle,
     this.semanticsLabel,
   });
 
   final String label;
   final bool selected;
   final VoidCallback? onTap;
+  final Key? chipKey;
+  final double? minWidth;
+  final double horizontalPadding;
+  final TextStyle? labelStyle;
   final String? semanticsLabel;
 
   @override
@@ -49,27 +57,30 @@ class AppLanguageChip extends StatelessWidget {
             borderRadius: _pillRadius,
             child: Center(
               widthFactor: 1,
+              heightFactor: 1,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
+                constraints: BoxConstraints(
+                  minWidth: minWidth ?? 0,
                   minHeight: AppSizes.control36,
                 ),
                 child: DecoratedBox(
+                  key: chipKey,
                   decoration: BoxDecoration(
                     color: backgroundColor,
                     borderRadius: _pillRadius,
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.s16,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: horizontalPadding,
                       vertical: AppSpacing.s6,
                     ),
                     child: Center(
                       widthFactor: 1,
+                      heightFactor: 1,
                       child: Text(
                         label,
-                        style: AppTypography.labelAction.copyWith(
-                          color: foregroundColor,
-                        ),
+                        style: (labelStyle ?? AppTypography.labelAction)
+                            .copyWith(color: foregroundColor),
                       ),
                     ),
                   ),

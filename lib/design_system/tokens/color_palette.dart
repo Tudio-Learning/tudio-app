@@ -71,4 +71,7 @@ abstract final class ColorPalette {
   static const Color subjectTabActiveStart = Color(0xFF1D4BC8);
   static const Color subjectWaveDot = Color(0xFF285FFF);
   static const Color subjectWaveAxis = Color(0xFF102453);
+
+  // Audio player hero gradient bottom stop from Figma "10 · Audio player".
+  static const Color audioHeroBgBottom = Color(0xFF133491);
 }

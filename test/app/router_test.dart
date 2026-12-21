@@ -8,10 +8,12 @@ import 'package:tudio_app/app/router/app_router.dart';
 import 'package:tudio_app/app/router/route_guards.dart';
 import 'package:tudio_app/app/router/route_names.dart';
 import 'package:tudio_app/design_system/components/placeholder_screen.dart';
+import 'package:tudio_app/features/audio_lessons/presentation/screens/choose_voice_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
 import 'package:tudio_app/features/home/presentation/screens/home_dashboard_screen.dart';
+import 'package:tudio_app/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 import 'package:tudio_app/features/subjects/presentation/screens/subjects_screen.dart';
@@ -244,11 +246,23 @@ void main() {
               findsOneWidget,
               reason: 'Route ${meta.path} should display HomeDashboardScreen',
             );
+          } else if (meta.path == RoutePaths.notifications) {
+            expect(
+              find.byType(NotificationsScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display NotificationsScreen',
+            );
           } else if (meta.path == RoutePaths.learn) {
             expect(
               find.byType(SubjectsScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display SubjectsScreen',
+            );
+          } else if (meta.path == RoutePaths.teacherVoiceSelection) {
+            expect(
+              find.byType(ChooseVoiceScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display ChooseVoiceScreen',
             );
           } else if (meta.path == RoutePaths.onboardingSyllabus) {
             expect(

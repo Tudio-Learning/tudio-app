@@ -14,6 +14,8 @@ class AppIconButton extends StatelessWidget {
     required this.semanticLabel,
     required this.onPressed,
     this.variant = AppIconButtonVariant.tonal,
+    this.backgroundColorOverride,
+    this.foregroundColorOverride,
   }) : assert(
          (icon != null) ^ (iconWidget != null),
          'Provide exactly one of icon or iconWidget.',
@@ -24,16 +26,18 @@ class AppIconButton extends StatelessWidget {
   final String semanticLabel;
   final VoidCallback? onPressed;
   final AppIconButtonVariant variant;
+  final Color? backgroundColorOverride;
+  final Color? foregroundColorOverride;
 
   @override
   Widget build(BuildContext context) {
     final isFilled = variant == AppIconButtonVariant.filled;
-    final backgroundColor = isFilled
-        ? AppColors.actionPrimary
-        : AppColors.actionSubtle;
-    final foregroundColor = isFilled
-        ? AppColors.textOnAction
-        : AppColors.textPrimary;
+    final backgroundColor =
+        backgroundColorOverride ??
+        (isFilled ? AppColors.actionPrimary : AppColors.actionSubtle);
+    final foregroundColor =
+        foregroundColorOverride ??
+        (isFilled ? AppColors.textOnAction : AppColors.textPrimary);
 
     return Semantics(
       button: true,
