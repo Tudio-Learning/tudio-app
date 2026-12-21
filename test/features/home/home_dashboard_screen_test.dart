@@ -186,10 +186,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('home-view-all-button')));
       await tester.pumpAndSettle();
-      expect(
-        find.byKey(const ValueKey('route-/learn')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('route-/learn')), findsOneWidget);
     });
 
     testWidgets('at 390x844 matches subject grid width and gaps', (
