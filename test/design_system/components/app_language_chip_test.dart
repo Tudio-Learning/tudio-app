@@ -68,5 +68,33 @@ void main() {
         );
       },
     );
+
+    testWidgets('supports optional minWidth and chipKey on visible 36px pill', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: AppLanguageChip(
+              chipKey: const ValueKey('lang-chip-ml'),
+              label: 'Malayalam',
+              selected: true,
+              minWidth: 116,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      final pillRect = tester.getRect(
+        find.byKey(const ValueKey('lang-chip-ml')),
+      );
+      expect(pillRect.width, greaterThanOrEqualTo(116));
+      expect(pillRect.height, closeTo(36, 1.5));
+
+      final hitRect = tester.getRect(find.byType(AppLanguageChip));
+      expect(hitRect.height, greaterThanOrEqualTo(44));
+    });
   });
 }
