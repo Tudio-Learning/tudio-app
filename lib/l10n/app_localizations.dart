@@ -374,6 +374,29 @@ class AppLocalizations {
   String audioPlayerWaveformSemantics(String current, String total) =>
       '$current of $total';
 
+  // Notifications screen (17 · Notifications)
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsBarTitle => 'My updates';
+  // TODO(l10n): needs Malayalam translation
+  String notificationsNewBadge(int count) => '$count NEW';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsHeading => 'Notifications';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSubtitle => 'Lesson, practice and app updates.';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSectionToday => 'Today';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsSectionEarlier => 'Earlier';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsMarkAllRead => 'Mark all as read';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsUnreadLabel => 'Unread';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsEmptyTitle => 'No updates yet';
+  // TODO(l10n): needs Malayalam translation
+  String get notificationsEmptyBody =>
+      'Lesson, practice and app updates will appear here.';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

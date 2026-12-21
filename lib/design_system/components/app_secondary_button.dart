@@ -18,6 +18,8 @@ class AppSecondaryButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppSecondaryButtonVariant.tonal,
     this.isLoading = false,
+    this.minHeight = AppSizes.control44,
+    this.horizontalPadding = AppSpacing.s20,
     this.semanticsLabel,
   });
 
@@ -25,6 +27,8 @@ class AppSecondaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final AppSecondaryButtonVariant variant;
   final bool isLoading;
+  final double minHeight;
+  final double horizontalPadding;
   final String? semanticsLabel;
 
   @override
@@ -46,7 +50,7 @@ class AppSecondaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isEnabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(AppSizes.control44, AppSizes.control44),
+          minimumSize: Size(AppSizes.control44, minHeight),
           backgroundColor: backgroundColor,
           foregroundColor: foregroundColor,
           disabledBackgroundColor: AppColors.actionSubtle,
@@ -56,8 +60,8 @@ class AppSecondaryButton extends StatelessWidget {
           side: isOutlined
               ? const BorderSide(color: AppColors.borderDefault)
               : BorderSide.none,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s20,
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalPadding,
             vertical: AppSpacing.s8,
           ),
           shape: const RoundedRectangleBorder(borderRadius: _pillRadius),

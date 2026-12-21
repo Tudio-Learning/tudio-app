@@ -13,6 +13,7 @@ import 'package:tudio_app/features/authentication/presentation/screens/otp_verif
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
 import 'package:tudio_app/features/home/presentation/screens/home_dashboard_screen.dart';
+import 'package:tudio_app/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
 import 'package:tudio_app/features/subjects/presentation/screens/subjects_screen.dart';
@@ -244,6 +245,12 @@ void main() {
               find.byType(HomeDashboardScreen),
               findsOneWidget,
               reason: 'Route ${meta.path} should display HomeDashboardScreen',
+            );
+          } else if (meta.path == RoutePaths.notifications) {
+            expect(
+              find.byType(NotificationsScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display NotificationsScreen',
             );
           } else if (meta.path == RoutePaths.learn) {
             expect(

@@ -19,6 +19,7 @@ import '../../features/daily_gk/presentation/screens/explore_landing_screen.dart
 import '../../features/downloads/presentation/screens/downloads_screen.dart';
 import '../../features/home/presentation/screens/home_dashboard_screen.dart';
 import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
@@ -72,6 +73,8 @@ Widget _buildGuardedPlaceholder(
       return const AccountDeletionScreen();
     case RoutePaths.home:
       return const HomeDashboardScreen();
+    case RoutePaths.notifications:
+      return const NotificationsScreen();
     case RoutePaths.learn:
       return const SubjectsScreen();
     case RoutePaths.subjectList:
