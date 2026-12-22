@@ -74,4 +74,8 @@ abstract final class ColorPalette {
 
   // Audio player hero gradient bottom stop from Figma "10 · Audio player".
   static const Color audioHeroBgBottom = Color(0xFF133491);
+
+  // Review answers colors from Figma "13 · Review answers".
+  static const Color reviewWrongInk = Color(0xFFB3303F);
+  static const Color reviewExplanationCheck = Color(0xFF3D8B70);
 }

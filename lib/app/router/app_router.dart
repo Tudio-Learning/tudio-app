@@ -18,6 +18,11 @@ import '../../features/curriculum/presentation/screens/subject_list_screen.dart'
 import '../../features/daily_gk/presentation/screens/explore_landing_screen.dart';
 import '../../features/downloads/presentation/screens/downloads_screen.dart';
 import '../../features/home/presentation/screens/home_dashboard_screen.dart';
+import '../../features/mock_test/data/mock_test_catalog.dart';
+import '../../features/mock_test/domain/entities/mock_test.dart';
+import '../../features/mock_test/presentation/controllers/mock_test_controller.dart';
+import '../../features/mock_test/presentation/screens/mock_test_screen.dart';
+import '../../features/mock_test/presentation/screens/review_answers_screen.dart';
 import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
@@ -238,10 +243,81 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             waveform: base?.waveform,
             isMalayalamTitle: subject.isMalayalamScript,
           );
+          final mockTest = findMockTest(subject.slug, chapter.number);
           return AudioPlayerChapterScreen(
             audio: audio,
             subjectName: subjectName,
             subjectIconAsset: subject.iconAsset,
+            onMockTestTap: mockTest == null
+                ? null
+                : () => context.push(
+                    '/subjects/${subject.slug}/chapters/${chapter.number}/mock-test',
+                  ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/subjects/:subjectId/chapters/:chapterNumber/mock-test',
+        redirect: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId']);
+          if (subject == null) return RoutePaths.learn;
+          final number = int.tryParse(
+            state.pathParameters['chapterNumber'] ?? '',
+          );
+          if (number == null || findMockTest(subject.slug, number) == null) {
+            return '/subjects/${subject.slug}';
+          }
+          return null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final number = int.parse(state.pathParameters['chapterNumber']!);
+          final test = findMockTest(subject.slug, number)!;
+          return MockTestScreen(
+            test: test,
+            // Instant feedback is shown inline inside MockTestScreen.
+            // Save attempt and pop back to the chapter when finished.
+            onAttemptFinished: (attempt) {
+              ref.read(lastMockAttemptProvider.notifier).save(attempt);
+              if (context.canPop()) {
+                context.pop();
+              }
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/subjects/:subjectId/chapters/:chapterNumber/mock-test/review',
+        redirect: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId']);
+          if (subject == null) return RoutePaths.learn;
+          final number = int.tryParse(
+            state.pathParameters['chapterNumber'] ?? '',
+          );
+          if (number == null || findMockTest(subject.slug, number) == null) {
+            return '/subjects/${subject.slug}';
+          }
+          return null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final number = int.parse(state.pathParameters['chapterNumber']!);
+          final test = findMockTest(subject.slug, number)!;
+          final saved = ref.read(lastMockAttemptProvider);
+          final attempt = (saved != null && saved.mockTestId == test.id)
+              ? saved
+              : MockAttempt(
+                  mockTestId: test.id,
+                  answers: List<int?>.filled(test.questions.length, null),
+                  correctCount: 0,
+                  total: test.questions.length,
+                );
+          return ReviewAnswersScreen(
+            test: test,
+            attempt: attempt,
+            onBackToResults: () {
+              if (context.canPop()) context.pop();
+            },
           );
         },
       ),

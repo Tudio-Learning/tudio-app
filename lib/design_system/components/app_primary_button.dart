@@ -25,6 +25,7 @@ class AppPrimaryButton extends StatelessWidget {
     this.labelStyle,
     this.arrowSize = AppSizes.icon20,
     this.arrowEndPadding = _trailingEdgePadding,
+    this.trailingIcon = Icons.arrow_forward,
     this.semanticsLabel,
   });
 
@@ -36,6 +37,7 @@ class AppPrimaryButton extends StatelessWidget {
   final TextStyle? labelStyle;
   final double arrowSize;
   final double arrowEndPadding;
+  final IconData trailingIcon;
   final String? semanticsLabel;
 
   @override
@@ -100,7 +102,7 @@ class AppPrimaryButton extends StatelessWidget {
                 Positioned(
                   right: arrowEndPadding,
                   child: Icon(
-                    Icons.arrow_forward,
+                    trailingIcon,
                     size: arrowSize,
                     color: foregroundColor,
                   ),

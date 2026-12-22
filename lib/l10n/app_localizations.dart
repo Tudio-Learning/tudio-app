@@ -397,6 +397,81 @@ class AppLocalizations {
   String get notificationsEmptyBody =>
       'Lesson, practice and app updates will appear here.';
 
+  // Mock test screen (11 · Mock test)
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestBarTitle => 'Mock test';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestBackSemantics => 'Back';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestPointsSemantics(int points) => '$points points';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestHeroTitle => 'Let’s practice!';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestHeroSubline(String syllabusLabel, int chapterNumber) =>
+      '$syllabusLabel · Chapter $chapterNumber';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestQuestionCounter(int current, int total) =>
+      'QUESTION $current OF $total';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestProgressSemantics(int current, int total) =>
+      'Question $current of $total';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestTypeLine(String twoDigitNumber) =>
+      '$twoDigitNumber / MULTIPLE CHOICE';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestNextQuestion => 'Next question';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestFinishTest => 'Finish test';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestOptionSemantics(
+    String letter,
+    String text,
+    int position,
+    int total,
+    bool selected,
+  ) => selected
+      ? '$letter, $text, selected, option $position of $total'
+      : '$letter, $text, option $position of $total';
+
+  // Review answers screen (13 · Review answers)
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBarTitle => 'Mock test results';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBadgeLabel => 'REVIEW';
+  // TODO(l10n): needs Malayalam translation
+  String reviewOverline(String subject, int chapterNumber) =>
+      '${subject.toUpperCase()} · CHAPTER $chapterNumber';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewHeading => 'Review answers';
+  // TODO(l10n): needs Malayalam translation
+  String reviewQuestionPill(int number) => 'QUESTION $number';
+  // TODO(l10n): needs Malayalam translation
+  String reviewCorrectAnswerHeading(String optionText) =>
+      'Correct answer: $optionText';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBackToResults => 'Back to results';
+  // TODO(l10n): needs Malayalam translation
+  String reviewOptionSemantics({
+    required String letter,
+    required String text,
+    required int position,
+    required int total,
+    required bool isCorrect,
+    required bool isUserChoice,
+  }) {
+    final String state;
+    if (isCorrect && isUserChoice) {
+      state = 'selected, correct answer';
+    } else if (isCorrect) {
+      state = 'correct answer';
+    } else if (isUserChoice) {
+      state = 'your answer, incorrect';
+    } else {
+      state = 'option';
+    }
+    return '$letter, $text, $state, $position of $total';
+  }
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'
