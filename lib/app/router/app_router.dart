@@ -183,7 +183,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
         builder: (context, state) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
-          return SubjectDetailScreen(subject: subject);
+          return SubjectDetailScreen(
+            subject: subject,
+            onMockTestsTap: () =>
+                context.push('/subjects/${subject.slug}/chapters/1/mock-test'),
+            onRevisionMockTestsTap: () =>
+                context.push('/subjects/${subject.slug}/chapters/1/mock-test'),
+          );
         },
       ),
       GoRoute(
@@ -243,16 +249,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             waveform: base?.waveform,
             isMalayalamTitle: subject.isMalayalamScript,
           );
-          final mockTest = findMockTest(subject.slug, chapter.number);
           return AudioPlayerChapterScreen(
             audio: audio,
             subjectName: subjectName,
             subjectIconAsset: subject.iconAsset,
-            onMockTestTap: mockTest == null
-                ? null
-                : () => context.push(
-                    '/subjects/${subject.slug}/chapters/${chapter.number}/mock-test',
-                  ),
+            onMockTestTap: () => context.push(
+              '/subjects/${subject.slug}/chapters/${chapter.number}/mock-test',
+            ),
           );
         },
       ),
@@ -264,7 +267,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final number = int.tryParse(
             state.pathParameters['chapterNumber'] ?? '',
           );
-          if (number == null || findMockTest(subject.slug, number) == null) {
+          if (findChapterByNumber(subject, number) == null) {
             return '/subjects/${subject.slug}';
           }
           return null;
@@ -272,7 +275,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
           final number = int.parse(state.pathParameters['chapterNumber']!);
-          final test = findMockTest(subject.slug, number)!;
+          final chapter = findChapterByNumber(subject, number)!;
+          final test =
+              findMockTest(subject.slug, number) ??
+              buildFallbackMockTest(
+                subjectId: subject.slug,
+                chapterNumber: number,
+                chapterTitle: chapter.title,
+              );
           return MockTestScreen(
             test: test,
             // Instant feedback is shown inline inside MockTestScreen.
@@ -294,7 +304,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final number = int.tryParse(
             state.pathParameters['chapterNumber'] ?? '',
           );
-          if (number == null || findMockTest(subject.slug, number) == null) {
+          if (findChapterByNumber(subject, number) == null) {
             return '/subjects/${subject.slug}';
           }
           return null;
@@ -302,7 +312,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
           final number = int.parse(state.pathParameters['chapterNumber']!);
-          final test = findMockTest(subject.slug, number)!;
+          final chapter = findChapterByNumber(subject, number)!;
+          final test =
+              findMockTest(subject.slug, number) ??
+              buildFallbackMockTest(
+                subjectId: subject.slug,
+                chapterNumber: number,
+                chapterTitle: chapter.title,
+              );
           final saved = ref.read(lastMockAttemptProvider);
           final attempt = (saved != null && saved.mockTestId == test.id)
               ? saved

@@ -222,16 +222,41 @@ class _AudioPlayerChapterScreenState extends State<AudioPlayerChapterScreen> {
                                   ),
                                 ),
                                 if (widget.audio.coverAsset != null)
-                                  Image.asset(
-                                    widget.audio.coverAsset!,
-                                    key: const ValueKey('audio-cover-art'),
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (
-                                      context,
-                                      error,
-                                      stackTrace,
-                                    ) => _buildFallbackCover(),
-                                  )
+                                  if (widget.audio.coverAsset!.contains(
+                                    'default_',
+                                  ))
+                                    // Default 840x640 subject illustrations have
+                                    // no baked hero padding, so inset them to
+                                    // match Physics's artwork bbox (~273x208).
+                                    Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        56,
+                                        114,
+                                        56,
+                                        46,
+                                      ),
+                                      child: Image.asset(
+                                        widget.audio.coverAsset!,
+                                        key: const ValueKey('audio-cover-art'),
+                                        fit: BoxFit.contain,
+                                        errorBuilder: (
+                                          context,
+                                          error,
+                                          stackTrace,
+                                        ) => _buildFallbackCover(),
+                                      ),
+                                    )
+                                  else
+                                    Image.asset(
+                                      widget.audio.coverAsset!,
+                                      key: const ValueKey('audio-cover-art'),
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) => _buildFallbackCover(),
+                                    )
                                 else
                                   _buildFallbackCover(),
                                 Positioned(
