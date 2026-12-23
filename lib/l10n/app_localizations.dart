@@ -521,6 +521,22 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get resultsContinueLearning => 'Continue learning';
 
+  // Daily GK screen (14 · Daily GK)
+  // TODO(l10n): needs Malayalam translation
+  String get gkBarTitle => 'Daily GK';
+  // TODO(l10n): needs Malayalam translation
+  String get gkHeroTitle => 'Today’s GK';
+  // TODO(l10n): needs Malayalam translation
+  String get gkHeroSubtitle => 'One new thing to learn today.';
+  // TODO(l10n): needs Malayalam translation
+  String gkReadMinutes(int minutes) => '$minutes MIN READ';
+  // TODO(l10n): needs Malayalam translation
+  String get gkKeyTakeawayOverline => 'KEY TAKEAWAY';
+  // TODO(l10n): needs Malayalam translation
+  String get gkEmptyMessage => 'No Daily GK items published.';
+  // TODO(l10n): needs Malayalam translation
+  String get gkUnavailableMessage => 'Daily GK is unavailable right now.';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

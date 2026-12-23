@@ -11,6 +11,9 @@ class GkItem {
     required this.languageCode,
     required this.publishedDateIso,
     this.isBookmarked = false,
+    this.readMinutes = 2,
+    this.takeaway = '',
+    this.imageAsset,
   });
 
   final String id;
@@ -20,6 +23,9 @@ class GkItem {
   final String languageCode;
   final String publishedDateIso;
   final bool isBookmarked;
+  final int readMinutes;
+  final String takeaway;
+  final String? imageAsset;
 
   GkItem copyWith({bool? isBookmarked}) {
     return GkItem(
@@ -30,6 +36,9 @@ class GkItem {
       languageCode: languageCode,
       publishedDateIso: publishedDateIso,
       isBookmarked: isBookmarked ?? this.isBookmarked,
+      readMinutes: readMinutes,
+      takeaway: takeaway,
+      imageAsset: imageAsset,
     );
   }
 }

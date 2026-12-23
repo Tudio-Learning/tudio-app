@@ -12,6 +12,7 @@ import 'package:tudio_app/features/audio_lessons/presentation/screens/choose_voi
 import 'package:tudio_app/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/phone_login_screen.dart';
 import 'package:tudio_app/features/authentication/presentation/screens/splash_screen.dart';
+import 'package:tudio_app/features/daily_gk/presentation/screens/explore_landing_screen.dart';
 import 'package:tudio_app/features/home/presentation/screens/home_dashboard_screen.dart';
 import 'package:tudio_app/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
@@ -264,6 +265,12 @@ void main() {
               findsOneWidget,
               reason: 'Route ${meta.path} should display ChooseVoiceScreen',
             );
+          } else if (meta.path == RoutePaths.explore) {
+            expect(
+              find.byType(ExploreLandingScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display ExploreLandingScreen',
+            );
           } else if (meta.path == RoutePaths.onboardingSyllabus) {
             expect(
               find.byType(AcademicSetupScreen),
@@ -331,7 +338,7 @@ void main() {
 
       await tester.tap(find.text('GK'));
       await tester.pumpAndSettle();
-      expect(find.text('Explore Landing'), findsOneWidget);
+      expect(find.byType(ExploreLandingScreen), findsOneWidget);
 
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
