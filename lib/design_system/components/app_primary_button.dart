@@ -25,6 +25,8 @@ class AppPrimaryButton extends StatelessWidget {
     this.labelStyle,
     this.arrowSize = AppSizes.icon20,
     this.arrowEndPadding = _trailingEdgePadding,
+    this.trailingIcon = Icons.arrow_forward,
+    this.minHeight = AppSizes.control54,
     this.semanticsLabel,
   });
 
@@ -36,6 +38,8 @@ class AppPrimaryButton extends StatelessWidget {
   final TextStyle? labelStyle;
   final double arrowSize;
   final double arrowEndPadding;
+  final IconData trailingIcon;
+  final double minHeight;
   final String? semanticsLabel;
 
   @override
@@ -57,7 +61,7 @@ class AppPrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isEnabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(double.infinity, AppSizes.control54),
+          minimumSize: Size(double.infinity, minHeight),
           visualDensity: VisualDensity.standard,
           backgroundColor: activeBackground,
           foregroundColor: AppColors.textOnAction,
@@ -100,7 +104,7 @@ class AppPrimaryButton extends StatelessWidget {
                 Positioned(
                   right: arrowEndPadding,
                   child: Icon(
-                    Icons.arrow_forward,
+                    trailingIcon,
                     size: arrowSize,
                     color: foregroundColor,
                   ),

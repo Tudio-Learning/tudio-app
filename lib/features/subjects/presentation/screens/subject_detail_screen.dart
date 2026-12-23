@@ -59,6 +59,7 @@ class SubjectDetailScreen extends StatefulWidget {
   const SubjectDetailScreen({
     super.key,
     required this.subject,
+    this.initialTabIndex = 0,
     this.onChapterTap,
     this.onMockTestsTap,
     this.onContinueTap,
@@ -70,6 +71,7 @@ class SubjectDetailScreen extends StatefulWidget {
   });
 
   final SubjectDetailData subject;
+  final int initialTabIndex;
   final ValueChanged<SubjectChapter>? onChapterTap;
   final VoidCallback? onMockTestsTap;
   final VoidCallback? onContinueTap;
@@ -84,7 +86,13 @@ class SubjectDetailScreen extends StatefulWidget {
 }
 
 class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
-  int _selectedTab = 0;
+  late int _selectedTab;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedTab = widget.initialTabIndex.clamp(0, 1);
+  }
 
   void _onBack() {
     if (context.canPop()) {

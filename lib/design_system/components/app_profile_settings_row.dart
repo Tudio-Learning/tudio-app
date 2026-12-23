@@ -16,58 +16,85 @@ class AppProfileSettingsRow extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.cardKey,
+    this.chipKey,
+    this.minHeight = AppSizes.control56,
+    this.borderRadius,
+    this.chipSize = AppSizes.control36,
+    this.verticalPadding = AppSpacing.s12,
+    this.labelStyle,
     this.semanticsLabel,
   });
 
   final Widget icon;
   final String label;
   final VoidCallback? onTap;
+  final Key? cardKey;
+  final Key? chipKey;
+  final double minHeight;
+  final BorderRadius? borderRadius;
+  final double chipSize;
+  final double verticalPadding;
+  final TextStyle? labelStyle;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedRadius = borderRadius ?? _rowRadius;
     return Semantics(
       button: true,
       enabled: onTap != null,
       label: semanticsLabel ?? label,
+      excludeSemantics: true,
       child: Material(
+        key: cardKey,
         color: AppColors.surfaceCard,
-        borderRadius: _rowRadius,
+        borderRadius: resolvedRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: _rowRadius,
+          borderRadius: resolvedRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.control56),
+            constraints: BoxConstraints(minHeight: minHeight),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: _rowRadius,
+                borderRadius: resolvedRadius,
                 border: Border.all(color: AppColors.borderDefault),
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
                   horizontal: AppSpacing.s16,
-                  vertical: AppSpacing.s12,
+                  vertical: verticalPadding,
                 ),
                 child: Row(
                   children: [
-                    Container(
-                      width: AppSizes.control36,
-                      height: AppSizes.control36,
-                      decoration: const BoxDecoration(
-                        color: AppColors.actionSubtle,
-                        shape: BoxShape.circle,
+                    ExcludeSemantics(
+                      child: Container(
+                        key: chipKey,
+                        width: chipSize,
+                        height: chipSize,
+                        decoration: const BoxDecoration(
+                          color: AppColors.actionSubtle,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(child: icon),
                       ),
-                      child: Center(child: icon),
                     ),
                     const SizedBox(width: AppSpacing.s12),
                     Expanded(
-                      child: Text(label, style: AppTypography.bodyStrong),
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: labelStyle ?? AppTypography.bodyStrong,
+                      ),
                     ),
                     const SizedBox(width: AppSpacing.s12),
-                    const Icon(
-                      Icons.chevron_right,
-                      size: AppSizes.icon20,
-                      color: AppColors.textSecondary,
+                    const ExcludeSemantics(
+                      child: Icon(
+                        Icons.chevron_right,
+                        size: AppSizes.icon20,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),

@@ -11,19 +11,18 @@ class DraftDailyGkRepository implements DailyGkRepository {
   Future<ApiResult<List<GkItem>>> fetchDailyGk({
     required String languageCode,
   }) async {
+    // TODO(l10n): needs Malayalam translation for ml entries.
     return ApiSuccess([
       GkItem(
         id: 'gk-1',
-        title: languageCode == 'ml'
-            ? 'കേരളത്തിലെ ആദ്യത്തെ ജലവൈദ്യുത പദ്ധതി'
-            : 'First Hydroelectric Project in Kerala',
-        summary: languageCode == 'ml'
-            ? 'പള്ളിവാസൽ (ഇടുക്കി ജില്ല)'
-            : 'Pallivasal Hydroelectric Project in Idukki district.',
-        category: 'Kerala History',
+        title: 'Why the Periyar matters',
+        summary: 'Kerala’s longest river rises in the Western Ghats. Its basin supplies drinking water and supports farming and hydropower.',
+        category: 'Kerala Geography',
         languageCode: languageCode,
         publishedDateIso: '2026-12-13',
         isBookmarked: _bookmarked.contains('gk-1'),
+        takeaway: 'Periyar rises in the Western Ghats and supports drinking water, farming and hydropower.',
+        imageAsset: 'assets/images/gk_article_periyar.jpg',
       ),
     ]);
   }

@@ -18,6 +18,8 @@ import '../../../../design_system/tokens/app_colors.dart';
 import '../../../../design_system/tokens/app_spacing.dart';
 import '../../../../design_system/typography/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../profile/presentation/controllers/personal_setup_controller.dart';
+import '../../../profile/presentation/controllers/profile_controller.dart';
 import '../controllers/home_controller.dart';
 
 // TODO(design-system): promote 29/31 ExtraBold section title (-1.33 tracking) to AppTypography
@@ -80,7 +82,16 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
   Widget build(BuildContext context) {
     final summaryAsync = ref.watch(homeControllerProvider);
     final flags = ref.watch(featureFlagsProvider);
+    final setupName = ref.watch(personalSetupProvider.select((s) => s.name));
+    final profileName = ref.watch(
+      profileControllerProvider.select((s) => s.profile?.name),
+    );
     final l10n = AppLocalizations.of(context);
+    final studentName = setupName.trim().isNotEmpty
+        ? setupName.trim()
+        : ((profileName?.trim().isNotEmpty ?? false)
+              ? profileName!.trim()
+              : l10n.homeDefaultStudentName);
     final padding = MediaQuery.paddingOf(context);
     final topPadding = padding.top >= _topBarSafeAreaThreshold
         ? padding.top
@@ -127,7 +138,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                 subtitleKey: const ValueKey('home-header-subtitle'),
                 bellKey: const ValueKey('home-bell-button'),
                 avatarKey: const ValueKey('home-avatar-button'),
-                name: l10n.homeDefaultStudentName,
+                name: studentName,
                 subtitle: l10n.homeDefaultClassLine,
                 bellSemanticsLabel: l10n.homeNotificationsSemantics,
                 avatarSemanticsLabel: l10n.homeProfileSemantics,
@@ -196,7 +207,8 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                 playCircleSize: _continuePlaySize,
                 actionMinHeight: _continueActionHeight,
                 actionHorizontalPadding: 14,
-                onPressed: () => context.go(RoutePaths.audioPlayer),
+                onPressed: () =>
+                    context.push('/subjects/physics/chapters/2/play'),
               ),
               const SizedBox(height: AppSpacing.s24),
               AppSectionHeader(

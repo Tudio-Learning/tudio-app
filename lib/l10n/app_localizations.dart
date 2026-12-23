@@ -397,6 +397,188 @@ class AppLocalizations {
   String get notificationsEmptyBody =>
       'Lesson, practice and app updates will appear here.';
 
+  // Mock test screen (11 · Mock test)
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestBarTitle => 'Mock test';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestBackSemantics => 'Back';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestPointsSemantics(int points) => '$points points';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestHeroTitle => 'Let’s practice!';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestHeroSubline(String syllabusLabel, int chapterNumber) =>
+      '$syllabusLabel · Chapter $chapterNumber';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestQuestionCounter(int current, int total) =>
+      'QUESTION $current OF $total';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestProgressSemantics(int current, int total) =>
+      'Question $current of $total';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestTypeLine(String twoDigitNumber) =>
+      '$twoDigitNumber / MULTIPLE CHOICE';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestNextQuestion => 'Next question';
+  // TODO(l10n): needs Malayalam translation
+  String get mockTestFinishTest => 'Finish test';
+  // TODO(l10n): needs Malayalam translation
+  String mockTestOptionSemantics(
+    String letter,
+    String text,
+    int position,
+    int total,
+    bool selected,
+  ) => selected
+      ? '$letter, $text, selected, option $position of $total'
+      : '$letter, $text, option $position of $total';
+
+  // Review answers screen (13 · Review answers)
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBarTitle => 'Mock test results';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBadgeLabel => 'REVIEW';
+  // TODO(l10n): needs Malayalam translation
+  String reviewOverline(String subject, int chapterNumber) =>
+      '${subject.toUpperCase()} · CHAPTER $chapterNumber';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewHeading => 'Review answers';
+  // TODO(l10n): needs Malayalam translation
+  String reviewQuestionPill(int number) => 'QUESTION $number';
+  // TODO(l10n): needs Malayalam translation
+  String reviewCorrectAnswerHeading(String optionText) =>
+      'Correct answer: $optionText';
+  // TODO(l10n): needs Malayalam translation
+  String get reviewBackToResults => 'Back to results';
+  // TODO(l10n): needs Malayalam translation
+  String reviewOptionSemantics({
+    required String letter,
+    required String text,
+    required int position,
+    required int total,
+    required bool isCorrect,
+    required bool isUserChoice,
+  }) {
+    final String state;
+    if (isCorrect && isUserChoice) {
+      state = 'selected, correct answer';
+    } else if (isCorrect) {
+      state = 'correct answer';
+    } else if (isUserChoice) {
+      state = 'your answer, incorrect';
+    } else {
+      state = 'option';
+    }
+    return '$letter, $text, $state, $position of $total';
+  }
+
+  // Test results screen (12 · Test results)
+  // TODO(l10n): needs Malayalam translation
+  String get resultsBarTitle => 'Mock test results';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsCloseSemantics => 'Close results';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsBadgeComplete => 'COMPLETE';
+  // TODO(l10n): needs Malayalam translation
+  String resultsScoreTitle(int percent) => '$percent% score!';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStarsMessage(int percent, int stars) {
+    final starWord = stars == 1 ? 'star' : 'stars';
+    if (stars == 0) {
+      return 'Keep practising! Try again to earn stars.';
+    }
+    if (percent >= 80) {
+      return 'Awesome work! You earned $stars $starWord.';
+    }
+    if (percent >= 50) {
+      return 'Good effort! You earned $stars $starWord.';
+    }
+    return 'Keep practising! You earned $stars $starWord.';
+  }
+
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatCorrect => 'Correct';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatIncorrect => 'Incorrect';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatCompleted => 'Completed';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatCorrectSemantics(int count) => '$count correct';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatIncorrectSemantics(int count) => '$count incorrect';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatCompletedSemantics(int percent) =>
+      '$percent percent completed';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsSectionSummary => 'Chapter summary';
+  // TODO(l10n): needs Malayalam translation
+  String resultsSummarySubtitle(String subject, String syllabusLabel) =>
+      '$subject · $syllabusLabel';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsReviewAnswers => 'Review answers';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsTryAgain => 'Try again';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsContinueLearning => 'Continue learning';
+
+  // Daily GK screen (14 · Daily GK)
+  // TODO(l10n): needs Malayalam translation
+  String get gkBarTitle => 'Daily GK';
+  // TODO(l10n): needs Malayalam translation
+  String get gkHeroTitle => 'Today’s GK';
+  // TODO(l10n): needs Malayalam translation
+  String get gkHeroSubtitle => 'One new thing to learn today.';
+  // TODO(l10n): needs Malayalam translation
+  String gkReadMinutes(int minutes) => '$minutes MIN READ';
+  // TODO(l10n): needs Malayalam translation
+  String get gkKeyTakeawayOverline => 'KEY TAKEAWAY';
+  // TODO(l10n): needs Malayalam translation
+  String get gkEmptyMessage => 'No Daily GK items published.';
+  // TODO(l10n): needs Malayalam translation
+  String get gkUnavailableMessage => 'Daily GK is unavailable right now.';
+
+  // Revise tab (16 · Revision Zone)
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseBarTitle => 'Revision Zone';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseClassBadge => 'CLASS 10';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseHeading => 'Choose a subject';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseSubtitle => 'Tap a subject to see its revision options.';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseOverallTitle => 'Overall progress';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseOverallSubtitle => 'Across all subjects';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseSectionSubjects => 'Your subjects';
+  // TODO(l10n): needs approved Malayalam copy
+  String reviseSubjectCount(int count) => '$count subjects';
+
+  // Profile tab (15 · Profile)
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileBarTitle => 'My account';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileBadgeStudent => 'STUDENT';
+  // TODO(l10n): needs approved Malayalam copy
+  String profileAcademicYear(String year) => 'Academic year $year';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileCourseValidity => 'Course validity';
+  // TODO(l10n): needs approved Malayalam copy
+  String profileAccessEnds(String date) => 'Access ends $date';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileShareProgress => 'Share Progress';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileSectionPreferences => 'Preferences';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefRevisionHistory => 'Revision history';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefDownloadedLessons => 'Downloaded lessons';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefLanguage => 'Language preferences (ML / EN)';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefLogOut => 'Log out';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

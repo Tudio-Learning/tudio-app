@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/app_colors.dart';
@@ -25,6 +27,19 @@ class AppStudentIdentityCard extends StatelessWidget {
     required this.name,
     required this.metaLabel,
     required this.artwork,
+    this.cardKey,
+    this.pillKey,
+    this.nameKey,
+    this.metaKey,
+    this.avatarTileKey,
+    this.borderRadius,
+    this.gradient,
+    this.minHeight = AppSizes.control62,
+    this.nameStyle,
+    this.avatarTileColor = AppColors.actionSubtle,
+    this.avatarTileSize = _artworkSize,
+    this.avatarTileRadius,
+    this.rotateAvatarTile = false,
     this.semanticsLabel,
   });
 
@@ -32,19 +47,51 @@ class AppStudentIdentityCard extends StatelessWidget {
   final String name;
   final String metaLabel;
   final Widget artwork;
+  final Key? cardKey;
+  final Key? pillKey;
+  final Key? nameKey;
+  final Key? metaKey;
+  final Key? avatarTileKey;
+  final BorderRadius? borderRadius;
+  final Gradient? gradient;
+  final double minHeight;
+  final TextStyle? nameStyle;
+  final Color avatarTileColor;
+  final double avatarTileSize;
+  final BorderRadius? avatarTileRadius;
+  final bool rotateAvatarTile;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedRadius = borderRadius ?? _cardRadius;
+    final resolvedGradient = gradient ?? AppGradients.brandLaunch;
+    final resolvedNameStyle =
+        nameStyle ??
+        AppTypography.headingScreen.copyWith(color: AppColors.textOnAction);
+    final resolvedTileRadius = avatarTileRadius ?? _chipRadius;
+
+    final tileBox = Container(
+      key: avatarTileKey,
+      width: avatarTileSize,
+      height: avatarTileSize,
+      decoration: BoxDecoration(
+        color: avatarTileColor,
+        borderRadius: resolvedTileRadius,
+      ),
+    );
+
     return Semantics(
-      label: semanticsLabel ?? name,
+      label: semanticsLabel ?? '$name. $badgeLabel. $metaLabel',
+      excludeSemantics: true,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.control62),
+        constraints: BoxConstraints(minHeight: minHeight),
         child: Container(
+          key: cardKey,
           padding: const EdgeInsets.all(AppSpacing.s20),
-          decoration: const BoxDecoration(
-            gradient: AppGradients.brandLaunch,
-            borderRadius: _cardRadius,
+          decoration: BoxDecoration(
+            gradient: resolvedGradient,
+            borderRadius: resolvedRadius,
           ),
           child: Row(
             children: [
@@ -54,6 +101,7 @@ class AppStudentIdentityCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     DecoratedBox(
+                      key: pillKey,
                       decoration: const BoxDecoration(
                         color: AppColors.surfaceCard,
                         borderRadius: _pillRadius,
@@ -74,15 +122,15 @@ class AppStudentIdentityCard extends StatelessWidget {
                     const SizedBox(height: AppSpacing.s12),
                     Text(
                       name,
+                      key: nameKey,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTypography.headingScreen.copyWith(
-                        color: AppColors.textOnAction,
-                      ),
+                      style: resolvedNameStyle,
                     ),
                     const SizedBox(height: AppSpacing.s6),
                     Text(
                       metaLabel,
+                      key: metaKey,
                       style: AppTypography.labelMetadata.copyWith(
                         color: AppColors.textOnAction,
                       ),
@@ -91,14 +139,19 @@ class AppStudentIdentityCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.s16),
-              Container(
-                width: _artworkSize,
-                height: _artworkSize,
-                decoration: const BoxDecoration(
-                  color: AppColors.actionSubtle,
-                  borderRadius: _chipRadius,
+              ExcludeSemantics(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    rotateAvatarTile
+                        ? Transform.rotate(
+                            angle: 12 * math.pi / 180,
+                            child: tileBox,
+                          )
+                        : tileBox,
+                    artwork,
+                  ],
                 ),
-                child: Center(child: artwork),
               ),
             ],
           ),
