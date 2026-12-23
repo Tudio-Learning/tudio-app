@@ -78,4 +78,10 @@ abstract final class ColorPalette {
   // Review answers colors from Figma "13 · Review answers".
   static const Color reviewWrongInk = Color(0xFFB3303F);
   static const Color reviewExplanationCheck = Color(0xFF3D8B70);
+
+  // Test results colors from Figma "12 · Test results".
+  static const Color resultsCanvas = Color(0xFFF4F7FC);
+  static const Color resultsHeroBottom = Color(0xFF122A84);
+  static const Color resultsHeroTop = Color(0xFF2350EE);
+  static const Color resultsCompletedBg = Color(0xFFD5E6FF);
 }

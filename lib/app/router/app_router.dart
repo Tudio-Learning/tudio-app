@@ -23,6 +23,7 @@ import '../../features/mock_test/domain/entities/mock_test.dart';
 import '../../features/mock_test/presentation/controllers/mock_test_controller.dart';
 import '../../features/mock_test/presentation/screens/mock_test_screen.dart';
 import '../../features/mock_test/presentation/screens/review_answers_screen.dart';
+import '../../features/mock_test/presentation/screens/test_results_screen.dart';
 import '../../features/notes/presentation/screens/notes_viewer_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
@@ -285,12 +286,70 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               );
           return MockTestScreen(
             test: test,
-            // Instant feedback is shown inline inside MockTestScreen.
-            // Save attempt and pop back to the chapter when finished.
+            // Save attempt and replace Mock test with Test Results so back
+            // cannot re-enter a submitted attempt.
             onAttemptFinished: (attempt) {
               ref.read(lastMockAttemptProvider.notifier).save(attempt);
-              if (context.canPop()) {
-                context.pop();
+              context.pushReplacement(
+                '/subjects/${subject.slug}/chapters/$number/mock-test/results',
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/subjects/:subjectId/chapters/:chapterNumber/mock-test/results',
+        redirect: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId']);
+          if (subject == null) return RoutePaths.learn;
+          final number = int.tryParse(
+            state.pathParameters['chapterNumber'] ?? '',
+          );
+          if (findChapterByNumber(subject, number) == null) {
+            return '/subjects/${subject.slug}';
+          }
+          return null;
+        },
+        builder: (context, state) {
+          final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final number = int.parse(state.pathParameters['chapterNumber']!);
+          final chapter = findChapterByNumber(subject, number)!;
+          final test =
+              findMockTest(subject.slug, number) ??
+              buildFallbackMockTest(
+                subjectId: subject.slug,
+                chapterNumber: number,
+                chapterTitle: chapter.title,
+              );
+          final saved = ref.read(lastMockAttemptProvider);
+          final attempt = (saved != null && saved.mockTestId == test.id)
+              ? saved
+              : MockAttempt(
+                  mockTestId: test.id,
+                  answers: List<int?>.filled(test.questions.length, null),
+                  correctCount: 0,
+                  total: test.questions.length,
+                );
+          void returnToSubject() => context.go('/subjects/${subject.slug}');
+          return TestResultsScreen(
+            test: test,
+            attempt: attempt,
+            onReviewAnswers: () => context.push(
+              '/subjects/${subject.slug}/chapters/$number/mock-test/review',
+            ),
+            onTryAgain: () {
+              ref.read(lastMockAttemptProvider.notifier).clear();
+              context.pushReplacement(
+                '/subjects/${subject.slug}/chapters/$number/mock-test',
+              );
+            },
+            onContinueLearning: returnToSubject,
+            onSummaryTap: () {
+              final hasAudio = findChapterAudio(subject.slug, number) != null;
+              if (hasAudio) {
+                context.push('/subjects/${subject.slug}/chapters/$number/play');
+              } else {
+                context.push('/subjects/${subject.slug}/chapters/$number');
               }
             },
           );

@@ -96,3 +96,35 @@ class StarMarkPainter extends CustomPainter {
   bool shouldRepaint(covariant StarMarkPainter oldDelegate) =>
       oldDelegate.color != color;
 }
+
+/// Lightning bolt glyph matching ink 14.7x18 for the Test Results summary card.
+/// Placeholder until SVG/PNG 3x bolt glyph is exported from Figma.
+class BoltMarkPainter extends CustomPainter {
+  const BoltMarkPainter({required this.color, this.strokeWidth = 1.7});
+
+  final Color color;
+  final double strokeWidth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    final path = Path()
+      ..moveTo(size.width * 0.56, size.height * 0.04)
+      ..lineTo(size.width * 0.08, size.height * 0.56)
+      ..lineTo(size.width * 0.46, size.height * 0.56)
+      ..lineTo(size.width * 0.40, size.height * 0.96)
+      ..lineTo(size.width * 0.92, size.height * 0.42)
+      ..lineTo(size.width * 0.52, size.height * 0.42)
+      ..close();
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant BoltMarkPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+}

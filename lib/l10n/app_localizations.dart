@@ -472,6 +472,55 @@ class AppLocalizations {
     return '$letter, $text, $state, $position of $total';
   }
 
+  // Test results screen (12 · Test results)
+  // TODO(l10n): needs Malayalam translation
+  String get resultsBarTitle => 'Mock test results';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsCloseSemantics => 'Close results';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsBadgeComplete => 'COMPLETE';
+  // TODO(l10n): needs Malayalam translation
+  String resultsScoreTitle(int percent) => '$percent% score!';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStarsMessage(int percent, int stars) {
+    final starWord = stars == 1 ? 'star' : 'stars';
+    if (stars == 0) {
+      return 'Keep practising! Try again to earn stars.';
+    }
+    if (percent >= 80) {
+      return 'Awesome work! You earned $stars $starWord.';
+    }
+    if (percent >= 50) {
+      return 'Good effort! You earned $stars $starWord.';
+    }
+    return 'Keep practising! You earned $stars $starWord.';
+  }
+
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatCorrect => 'Correct';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatIncorrect => 'Incorrect';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsStatCompleted => 'Completed';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatCorrectSemantics(int count) => '$count correct';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatIncorrectSemantics(int count) => '$count incorrect';
+  // TODO(l10n): needs Malayalam translation
+  String resultsStatCompletedSemantics(int percent) =>
+      '$percent percent completed';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsSectionSummary => 'Chapter summary';
+  // TODO(l10n): needs Malayalam translation
+  String resultsSummarySubtitle(String subject, String syllabusLabel) =>
+      '$subject · $syllabusLabel';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsReviewAnswers => 'Review answers';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsTryAgain => 'Try again';
+  // TODO(l10n): needs Malayalam translation
+  String get resultsContinueLearning => 'Continue learning';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'
