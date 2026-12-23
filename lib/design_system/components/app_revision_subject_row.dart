@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/app_colors.dart';
@@ -24,6 +26,15 @@ class AppRevisionSubjectRow extends StatelessWidget {
     required this.progress,
     required this.percentLabel,
     required this.onTap,
+    this.cardKey,
+    this.tileKey,
+    this.pillKey,
+    this.titleStyle,
+    this.minHeight = AppSizes.control56,
+    this.borderRadius,
+    this.rotateTile = false,
+    this.percentPillMinWidth,
+    this.percentPillHeight,
     this.semanticsLabel,
   });
 
@@ -33,24 +44,47 @@ class AppRevisionSubjectRow extends StatelessWidget {
   final double progress;
   final String percentLabel;
   final VoidCallback? onTap;
+  final Key? cardKey;
+  final Key? tileKey;
+  final Key? pillKey;
+  final TextStyle? titleStyle;
+  final double minHeight;
+  final BorderRadius? borderRadius;
+  final bool rotateTile;
+  final double? percentPillMinWidth;
+  final double? percentPillHeight;
   final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     final clampedProgress = progress.clamp(0.0, 1.0);
+    final resolvedRadius = borderRadius ?? _rowRadius;
+    final resolvedTitleStyle = titleStyle ?? AppTypography.headingCard;
+    final chip = Container(
+      key: tileKey,
+      width: AppSizes.control36,
+      height: AppSizes.control36,
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceCard,
+        borderRadius: _chipRadius,
+      ),
+      child: Center(child: icon),
+    );
 
     return Semantics(
       button: true,
       enabled: onTap != null,
-      label: semanticsLabel ?? title,
+      label: semanticsLabel ?? '$title, $percentLabel',
+      excludeSemantics: true,
       child: Material(
+        key: cardKey,
         color: tone.backgroundColor,
-        borderRadius: _rowRadius,
+        borderRadius: resolvedRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: _rowRadius,
+          borderRadius: resolvedRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.control56),
+            constraints: BoxConstraints(minHeight: minHeight),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.s16,
@@ -58,14 +92,13 @@ class AppRevisionSubjectRow extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Container(
-                    width: AppSizes.control36,
-                    height: AppSizes.control36,
-                    decoration: const BoxDecoration(
-                      color: AppColors.surfaceCard,
-                      borderRadius: _chipRadius,
-                    ),
-                    child: Center(child: icon),
+                  ExcludeSemantics(
+                    child: rotateTile
+                        ? Transform.rotate(
+                            angle: -12 * math.pi / 180,
+                            child: chip,
+                          )
+                        : chip,
                   ),
                   const SizedBox(width: AppSpacing.s12),
                   Expanded(
@@ -73,7 +106,7 @@ class AppRevisionSubjectRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(title, style: AppTypography.headingCard),
+                        Text(title, style: resolvedTitleStyle),
                         const SizedBox(height: AppSpacing.s6),
                         ClipRRect(
                           borderRadius: _pillRadius,
@@ -88,27 +121,33 @@ class AppRevisionSubjectRow extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.s12),
-                  DecoratedBox(
+                  Container(
+                    key: pillKey,
+                    constraints: BoxConstraints(
+                      minWidth: percentPillMinWidth ?? 0,
+                      minHeight: percentPillHeight ?? 0,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s12,
+                      vertical: AppSpacing.s4,
+                    ),
                     decoration: const BoxDecoration(
                       color: AppColors.surfaceCard,
                       borderRadius: _pillRadius,
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s12,
-                        vertical: AppSpacing.s4,
-                      ),
-                      child: Text(
-                        percentLabel,
-                        style: AppTypography.labelDefault,
-                      ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      percentLabel,
+                      style: AppTypography.labelDefault,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.s8),
-                  const Icon(
-                    Icons.chevron_right,
-                    size: AppSizes.icon20,
-                    color: AppColors.textSecondary,
+                  const ExcludeSemantics(
+                    child: Icon(
+                      Icons.chevron_right,
+                      size: AppSizes.icon20,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),

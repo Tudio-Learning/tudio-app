@@ -537,6 +537,48 @@ class AppLocalizations {
   // TODO(l10n): needs Malayalam translation
   String get gkUnavailableMessage => 'Daily GK is unavailable right now.';
 
+  // Revise tab (16 · Revision Zone)
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseBarTitle => 'Revision Zone';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseClassBadge => 'CLASS 10';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseHeading => 'Choose a subject';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseSubtitle => 'Tap a subject to see its revision options.';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseOverallTitle => 'Overall progress';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseOverallSubtitle => 'Across all subjects';
+  // TODO(l10n): needs approved Malayalam copy
+  String get reviseSectionSubjects => 'Your subjects';
+  // TODO(l10n): needs approved Malayalam copy
+  String reviseSubjectCount(int count) => '$count subjects';
+
+  // Profile tab (15 · Profile)
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileBarTitle => 'My account';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileBadgeStudent => 'STUDENT';
+  // TODO(l10n): needs approved Malayalam copy
+  String profileAcademicYear(String year) => 'Academic year $year';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileCourseValidity => 'Course validity';
+  // TODO(l10n): needs approved Malayalam copy
+  String profileAccessEnds(String date) => 'Access ends $date';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileShareProgress => 'Share Progress';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profileSectionPreferences => 'Preferences';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefRevisionHistory => 'Revision history';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefDownloadedLessons => 'Downloaded lessons';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefLanguage => 'Language preferences (ML / EN)';
+  // TODO(l10n): needs approved Malayalam copy
+  String get profilePrefLogOut => 'Log out';
+
   String get retry => isMalayalam ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry';
   String get offlineBanner => isMalayalam
       ? 'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. ഡൗൺലോഡ് ചെയ്തവ ലഭ്യമാണ്.'

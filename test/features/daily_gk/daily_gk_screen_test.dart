@@ -225,9 +225,7 @@ void main() {
       await tester.pumpWidget(
         _buildGkApp(
           repository: _FakeDailyGkRepository(
-            error: const NetworkException(
-              userMessage: 'Could not load GK.',
-            ),
+            error: const NetworkException(userMessage: 'Could not load GK.'),
           ),
         ),
       );

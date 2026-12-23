@@ -29,6 +29,8 @@ import '../../features/notifications/presentation/screens/notifications_screen.d
 import '../../features/profile/presentation/screens/academic_setup_screen.dart';
 import '../../features/profile/presentation/screens/account_deletion_screen.dart';
 import '../../features/profile/presentation/screens/personal_setup_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/revise/presentation/screens/revise_screen.dart';
 import '../../features/subjects/data/subject_catalog.dart';
 import '../../features/subjects/presentation/screens/subject_detail_screen.dart';
 import '../../features/subjects/presentation/screens/subjects_screen.dart';
@@ -83,6 +85,8 @@ Widget _buildGuardedPlaceholder(
       return const NotificationsScreen();
     case RoutePaths.learn:
       return const SubjectsScreen();
+    case RoutePaths.tests:
+      return const ReviseScreen();
     case RoutePaths.subjectList:
       return const SubjectListScreen();
     case RoutePaths.chapterList:
@@ -101,6 +105,8 @@ Widget _buildGuardedPlaceholder(
       return const TestResultScreen();
     case RoutePaths.explore:
       return const ExploreLandingScreen();
+    case RoutePaths.profile:
+      return const ProfileScreen();
     default:
       return PlaceholderScreen(title: meta.title);
   }
@@ -184,8 +190,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
         builder: (context, state) {
           final subject = findSubjectBySlug(state.pathParameters['subjectId'])!;
+          final tab = state.uri.queryParameters['tab'];
           return SubjectDetailScreen(
             subject: subject,
+            initialTabIndex: tab == 'revision' ? 1 : 0,
             onMockTestsTap: () =>
                 context.push('/subjects/${subject.slug}/chapters/1/mock-test'),
             onRevisionMockTestsTap: () =>

@@ -17,6 +17,8 @@ import 'package:tudio_app/features/home/presentation/screens/home_dashboard_scre
 import 'package:tudio_app/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/academic_setup_screen.dart';
 import 'package:tudio_app/features/profile/presentation/screens/personal_setup_screen.dart';
+import 'package:tudio_app/features/profile/presentation/screens/profile_screen.dart';
+import 'package:tudio_app/features/revise/presentation/screens/revise_screen.dart';
 import 'package:tudio_app/features/subjects/presentation/screens/subjects_screen.dart';
 
 class _TestRouteGuardNotifier extends RouteGuardNotifier {
@@ -271,6 +273,18 @@ void main() {
               findsOneWidget,
               reason: 'Route ${meta.path} should display ExploreLandingScreen',
             );
+          } else if (meta.path == RoutePaths.tests) {
+            expect(
+              find.byType(ReviseScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display ReviseScreen',
+            );
+          } else if (meta.path == RoutePaths.profile) {
+            expect(
+              find.byType(ProfileScreen),
+              findsOneWidget,
+              reason: 'Route ${meta.path} should display ProfileScreen',
+            );
           } else if (meta.path == RoutePaths.onboardingSyllabus) {
             expect(
               find.byType(AcademicSetupScreen),
@@ -334,7 +348,7 @@ void main() {
 
       await tester.tap(find.text('Revise'));
       await tester.pumpAndSettle();
-      expect(find.text('Tests Dashboard'), findsOneWidget);
+      expect(find.byType(ReviseScreen), findsOneWidget);
 
       await tester.tap(find.text('GK'));
       await tester.pumpAndSettle();
@@ -342,7 +356,7 @@ void main() {
 
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
-      expect(find.text('Profile'), findsAtLeastNWidgets(1));
+      expect(find.byType(ProfileScreen), findsOneWidget);
     });
 
     testWidgets(
